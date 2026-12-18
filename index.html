@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>數獨競賽特訓教練</title>
+<title>核二廠數獨爭霸邀請賽特訓版</title>
 <style>
 *{box-sizing:border-box}
 :root{--blue:#1966e9;--ink:#172f50;--muted:#59708c;--line:#dfe9f5;--ice:#eff6ff;--sq:clamp(468px,min(100svh - 225px,100vw - 454px),568px);--side:clamp(316px,calc(var(--sq)*.64),356px);--pad:22px;--nav:76px}
@@ -187,6 +187,115 @@ th,td{padding:7px 2px;border-bottom:1px solid var(--line)}
  #printTitle{display:block;margin:12mm auto;font-size:18px;width:165mm}.cell{background:white!important;box-shadow:none!important}
  .cell.user>*{visibility:hidden}
 }
+
+.brand{font-size:20px;gap:9px;letter-spacing:0}
+.brand span{display:flex;align-items:center;gap:8px}
+.brand small,.tag{font-size:13px;background:#e2f6eb;color:#167058;padding:4px 8px;border-radius:7px}
+.bar{max-width:1380px;padding:0 3%}
+nav{gap:4px}nav button{padding:10px 13px;font-size:15px}
+.cell.diagonal{background:#cef1f4}
+.cell.diagonal.related{background:#b2e2f1}
+.cell.diagonal.same{background:#8fcafe}
+.cell.diagonal.selected{background:#85c4fd}
+.cell.diagonal.target{background:#ffe69c}
+.cell.diagonal.evidence{background:#91dfb8}
+.cell.diagonal.wrong{background:#ffe0e2}
+#paper.sky #board{inset:6.3%}.clue{color:#187454}
+.wide{width:min(615px,95vw)}
+#prints{display:none}
+#examBar{display:flex;align-items:center;gap:10px;background:white;border-radius:15px;padding:8px 12px;width:calc(var(--sq) + 2 * var(--pad) + var(--side) + 24px);margin:14px auto 0;box-shadow:0 4px 14px #0d366215}
+.team{--sq:clamp(442px,min(100svh - 276px,100vw - 440px),568px)}
+.team main{padding-top:14px}
+.team .metric b{font-size:22px}
+.team #keys small{display:none}
+.team nav button:not(#race),.team #config{opacity:.55}
+.switches{display:flex;gap:5px;flex:1}
+.switches button,#markQ,#allQ{min-height:36px;background:#f0f5fb;font-size:15px}
+.switches button{position:relative;flex:1;color:#47617b;border:1px solid transparent;border-radius:8px}
+.switches .complete{background:#d4f4e5;color:#126249}
+.switches .here{border-color:#1966e9;color:#105bd2;box-shadow:inset 0 0 0 1px #1966e9}
+.switches .flagged:after{content:'';position:absolute;top:0;right:-1px;border:4px solid #f7ad29;border-radius:50%}
+#markQ{color:#895411;background:#fff3d9;padding:0 13px}
+#allQ{padding:0 18px;color:#1564cf}
+.assign{display:grid;grid-template-columns:50px 1fr 1.3fr 1fr;gap:6px 12px;align-items:center;font-size:15px}
+#content .assign select{margin:0;padding:7px 8px;font-size:15px}
+.overview button{padding:6px 0;min-height:35px}
+.roster{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:14px}
+.banner{background:linear-gradient(130deg,#1449ad,#247dec);color:white;padding:19px;border-radius:16px}
+.banner b{font-size:19px}
+#content .banner p{color:white;margin-top:6px;font-size:14px}
+#content ol{margin:0;padding-left:24px;color:#334e6f}
+#content li{margin-bottom:9px;padding-left:3px}
+li::marker{font-weight:700;color:#176ae1}
+summary{color:#1853a1;font-weight:bold}
+summary+p,summary+table{margin-top:8px}
+.bank{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.bank section{border:1px solid var(--line);padding:12px;border-radius:13px}
+.bank section>button{flex-direction:column;width:100%;margin-bottom:8px}
+.bank section>button:hover{color:var(--blue)}
+.bank .preview{width:min(100%,160px)}
+.bank .row button{padding:6px 2px;font-size:14px;min-height:35px}
+.preview{width:100%;height:auto;margin:auto}
+.teaching{max-width:215px}
+.choices{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.challenge{text-align:center;padding:12px 0}
+.challenge .ic{display:inline-block;vertical-align:middle;color:#1190cd}
+.sequence{display:flex;justify-content:center;margin:auto;max-width:385px}
+.sequence b{border:1px solid #abc0d2;flex:1;background:white;padding:7px 1px}
+.towers{height:116px;display:flex;gap:4px;align-items:end}
+.towers span{flex:1;background:#356bd1;color:white;line-height:1;border-radius:5px 5px 0 0;min-height:18px}
+.grades td button{padding:5px 8px;min-height:32px}
+#raw{font:20px/1.4 monospace;border:1px solid #96b7d8;padding:12px;border-radius:9px;width:100%;resize:vertical}
+@media(min-width:901px) and (max-width:1150px){
+ .bar{padding:0 1.5%;gap:7px}.brand{font-size:17px}.brand small{display:none}nav button{padding:10px 8px;font-size:14px;gap:4px}.actions{gap:0}
+}
+@media(max-width:900px){
+ .brand{font-size:17px}.brand small{font-size:11px}.bar{padding:4px 12px}
+ nav button{font-size:14px;padding:9px 0}nav .ic{display:none}
+ .team{--sq:min(calc(100vw - 46px),max(310px,100svh - 430px),510px)}
+ #examBar{width:var(--side);display:grid;grid-template-columns:1fr auto auto;gap:5px;margin-top:9px;padding:7px 9px}.switches{grid-column:1/-1;gap:3px}
+ .switches button{min-height:33px;font-size:13px}
+ #examBar:before{grid-row:2;content:'團體模擬';font-weight:700;color:#385274;font-size:14px}
+ #markQ,#allQ{font-size:13px;min-height:30px}
+ .team main{padding-top:8px}.team .metric b{font-size:16px}
+ .team #keys button{padding:0}.team #new{padding:4px 9px}
+ .team .metric small .ic{display:none}
+ .team #hint .ic,.team #typeIcon{display:none}
+}
+@media(max-width:500px){
+ .brand{font-size:16px;gap:6px}.brand span{gap:5px}.brand small{padding:2px 5px}
+ nav button{font-size:13px}.assign{grid-template-columns:34px 1fr 1.1fr .95fr;gap:6px;font-size:13px}
+ #content .assign select{padding:6px 2px;font-size:14px}
+ #content{padding:15px;gap:12px}.roster{font-size:12px}
+ .stats b{font-size:18px}.grades{font-size:12px}.grades td button{padding:3px 5px}
+ .head{padding:10px 15px}.head h2{font-size:19px}
+ .bank section{padding:8px}.bank{gap:7px}.bank b{font-size:14px}
+ .tabs button{font-size:13px}.choices{grid-template-columns:repeat(3,1fr)}
+ .sequence b{font-size:14px}.banner b{font-size:16px}.banner{padding:14px}
+ .team #hint{font-size:13px}
+}
+@media(max-width:366px){.brand small{display:none}nav button{font-size:12px}.brand{font-size:15px}.roster{font-size:11px}.grades{font-size:11px}.team .metric b{font-size:15px}}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+ #examBar,#toast,dialog{display:none!important}
+ body.batch>*:not(#prints){display:none!important}
+ body.batch #prints{display:block!important;color:#172b40;font-size:14pt}
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #prints article{break-after:page;page-break-after:always;padding:2mm 0;break-inside:avoid}
+ #prints article:last-child{break-after:auto;page-break-after:auto}
+ #prints p{font-size:12pt;margin:4mm 0}
+ #prints h2{margin:6mm 0;font-size:18pt}
+ #prints table{font-size:13pt}
+ #prints td,#prints th{border:1px solid #789;padding:3mm}
+ #prints svg{width:166mm;height:166mm;margin:6mm auto}
+ .cell.diagonal{background:#cef1f4!important}
+}
+
+.team .picker>.ic:last-of-type{display:none}.team .picker{cursor:default}.team .metric:nth-of-type(2) .ic{color:#148255}
+.drillGrid{max-width:300px;margin:auto}.drillGrid svg{max-height:285px}
+@media(max-width:390px){.choices{grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}.choices button{border-radius:7px}}
+@media(max-width:900px){.team .summary{justify-content:space-between}.team .metric small{gap:0}.team #examBar:before{content:attr(data-info);font-size:13px}}
+
 </style></head>
 <body>
 <svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="none" aria-hidden="true">
@@ -277,11 +386,11 @@ th,td{padding:7px 2px;border-bottom:1px solid var(--line)}
 </g></symbol>
 </defs></svg>
 <header><div class="bar">
-<h1 class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="13" fill="#1967eb"/><path d="M16 6V42M31 6V42M6 16H42M6 31H42" stroke="white" stroke-width="2.4" opacity=".9"/><path d="M27 3L9 27H21L17 45L39 19H26L33 3Z" fill="#ffda40" stroke="#1967eb" stroke-width="2" stroke-linejoin="round"/></svg>數獨競賽特訓教練</h1>
-<nav><button class="active" id="practice" data-ic="pad">自由練習</button><button id="race" data-ic="cup">模擬競賽</button><button id="learn" data-ic="book">解題教室</button><button id="stats" data-ic="chart">訓練紀錄</button></nav>
+<h1 class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="13" fill="#1967eb"/><path d="M16 6V42M31 6V42M6 16H42M6 31H42" stroke="white" stroke-width="2.4" opacity=".9"/><path d="M27 3L9 27H21L17 45L39 19H26L33 3Z" fill="#ffda40" stroke="#1967eb" stroke-width="2" stroke-linejoin="round"/></svg><span>核二廠數獨爭霸邀請賽<small>特訓版</small></span></h1>
+<nav><button class="active" id="practice" data-ic="pad">自由練習</button><button id="samples" data-ic="grid">官方例題</button><button id="race" data-ic="cup">團體模擬</button><button id="learn" data-ic="book">解題特訓</button><button id="stats" data-ic="chart">訓練紀錄</button></nav>
 <div class="actions"><button class="round" id="sound" aria-label="音效"></button><button class="round" id="config" data-ic="gear" title="設定" aria-label="設定"></button></div>
 </div></header>
-<div id="printTitle"></div><main>
+<div id="prints"></div><section id="examBar" hidden></section><div id="printTitle"></div><main>
 <section class="play card">
 <div class="top"><label class="picker"><span id="typeIcon"></span><span id="typeText"></span><select id="type" aria-label="選擇題型"></select></label>
 <label class="picker level"><svg class="ic" viewBox="0 0 20 20" style="stroke:none;fill:currentColor"><rect x="2" y="11" width="4" height="7" rx="1"/><rect x="8" y="6" width="4" height="12" rx="1"/><rect x="14" y="2" width="4" height="16" rx="1"/></svg><span id="diffText"></span><select id="diff" aria-label="選擇難度"></select></label>
@@ -292,7 +401,7 @@ th,td{padding:7px 2px;border-bottom:1px solid var(--line)}
 <aside class="side">
 <div class="summary card">
 <div class="metric"><small data-ic="clock" id="timeLabel">時間</small><div class="inline"><b id="clock">00:00</b><button id="pause" title="暫停" aria-label="暫停"></button></div></div><span class="divider"></span>
-<div class="metric"><small data-ic="error">錯誤</small><b id="errors">0</b></div><span class="divider"></span>
+<div class="metric"><small data-ic="error" id="errLabel">錯誤</small><b id="errors">0</b></div><span class="divider"></span>
 <div class="metric"><small data-ic="bulb" id="hintLabel">提示</small><b id="hints">0</b></div>
 </div>
 <div class="pad card"><div class="tools">
@@ -312,20 +421,24 @@ const seq=n=>Array.from({length:n},(_,i)=>i), cells=seq(81), nine=seq(9), digits
  peers=cells.map(i=>cells.filter(j=>j!==i&&(row(i)===row(j)||col(i)===col(j)||box(i)===box(j)))),
  neighbors=cells.map(i=>peers[i].filter(j=>Math.abs(row(i)-row(j))+Math.abs(col(i)-col(j))===1)),
  bit=d=>1<<(d-1), FULL=511, list=seq(512).map(m=>digits.filter(d=>m&bit(d))), size=m=>list[m].length,
- coord=i=>'第'+(row(i)+1)+'列第'+(col(i)+1)+'欄', uname=u=>'第'+(u%9+1)+['列','欄','宮'][Math.floor(u/9)],
+ coord=i=>'第'+(row(i)+1)+'列第'+(col(i)+1)+'欄', uname=u=>u===27?'左上到右下的對角線':u===28?'右上到左下的對角線':'第'+(u%9+1)+['列','欄','宮'][Math.floor(u/9)],
  rand=n=>Math.floor(Math.random()*n);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function fullGrid(){
- const b=cells.map(()=>0), masks=seq(27).fill(0), order=shuffle(cells);
+unit.push(nine.map(i=>i*10),nine.map(i=>8+i*8))
+const dx=cells.map(i=>[27,28].filter(j=>unit[j].includes(i))),
+ dPeers=cells.map(i=>Array.from(new Set([...peers[i],...dx[i].flatMap(j=>unit[j])])).filter(k=>k!==i)),
+ area=(i,r)=>r.t===4?dPeers[i]:peers[i],around=cells.map(i=>cells.filter(j=>Math.max(Math.abs(row(j)-row(i)),Math.abs(col(i)-col(j)))===1))
+function fullGrid(t){
+ const b=cells.map(()=>0), masks=seq(29).fill(0), order=shuffle(cells);
  function fill(rem){
   if(!rem)return true;
   let pick,choices,n=10;
   for(const i of order) if(!b[i]){
-   const m=FULL&~(masks[row(i)]|masks[col(i)+9]|masks[box(i)+18]);
+   const m=FULL&~(masks[row(i)]|masks[col(i)+9]|masks[box(i)+18]|(t===4?dx[i].reduce((m,u)=>m|masks[u],0):0));
    if(!m)return false;
    if(size(m)<n){pick=i;choices=m;n=size(m);if(n===1)break}
   }
-  let units=[row(pick),9+col(pick),18+box(pick)];
+  let units=[row(pick),9+col(pick),18+box(pick),...(t===4?dx[pick]:[])];
   for(const d of shuffle(list[choices])){
    b[pick]=d; for(let u of units)masks[u]|=bit(d);
    if(fill(rem-1))return true;
@@ -336,34 +449,47 @@ function fullGrid(){
  fill(81);return b
 }
 function visible(a){let h=0,n=0;for(let d of a)if(d>h){h=d;n++}return n}
-const types=['標準數獨','溫度計數獨','水滴數獨','摩天樓數獨'],levels=['初級','中級','高級'];
+const types=['標準數獨','溫度計數獨','水滴數獨','摩天樓數獨','對角線數獨'],levels=['簡單','中等','困難'];
 function constraints(t,s){
  let lines=[],used=new Set();
  if(t===1){
-  let paths=[];
-  function walk(p){
-   if(p.length>=3)paths.push(p);
-   if(p.length<6)for(let j of neighbors[p.at(-1)])if(s[j]>s[p.at(-1)])walk([...p,j])
+
+  const mids=new Set(),paths=[];
+  function walk(p,edges){
+   if(p.length>=3)paths.push({p,edges});
+   if(p.length===6)return;
+   const a=p.at(-1);
+   for(const b of around[a])if(s[b]>s[a]&&!edges.includes(a+b))walk([...p,b],[...edges,a+b])
   }
-  cells.forEach(i=>walk([i]));
-  for(let p of shuffle(paths).sort((a,b)=>b.length-a.length)){
-   if(!p.some(i=>used.has(i))){p.forEach(i=>used.add(i));lines.push({p})}
-   if(lines.length>=6)break
+  for(const i of cells)walk([i],[]);
+  const choices=shuffle(paths)
+  for(const len of [5,5,4,4,4,3,3,3]){
+   let opt=choices.find(({p,edges})=>p.length===len&&!p.some(i=>used.has(i))&&!edges.some(mid=>mids.has(mid)))
+   if(!opt)continue;
+   opt.p.forEach(i=>used.add(i));opt.edges.forEach(a=>mids.add(a));lines.push({p:opt.p})
   }
+  if(!lines.some(({p})=>p.some((v,k)=>k&&Math.abs(v-p[k-1])%9!==0&&Math.abs(v-p[k-1])!==1)))lines=[]
  }else if(t===2){
   let pairs=cells.flatMap(i=>neighbors[i].filter(j=>j>i&&Math.abs(s[i]-s[j])===1).map(j=>[i,j]));
   lines=shuffle(pairs).slice(0,24).map(p=>({p}))
  }else if(t===3){
-  for(let u of shuffle(seq(18)).slice(0,14)){
-   let p=unit[u].slice();if(rand(2))p.reverse();
+  for(let u of seq(18))for(let flip of [false,true]){
+   let p=unit[u].slice();if(flip)p.reverse();
    lines.push({p,n:visible(p.map(i=>s[i]))})
   }
  }
  return {t,lines}
 }
-function standard(b,i){let m=FULL;for(const j of peers[i])if(b[j])m&=~bit(b[j]);return m}
+function standard(b,i,r){let m=FULL;for(const j of area(i,r))if(b[j])m&=~bit(b[j]);return m}
 // 依視線方向列舉可達的排列，合併具有相同已用數字與可見棟數的狀態。
+const skyCache=new Map()
 function skyline(a,n){
+ const key=n+':'+a.join(',')
+ if(skyCache.has(key))return skyCache.get(key)
+ if(skyCache.size>14000)skyCache.clear()
+ const val=skyScan(a,n);skyCache.set(key,val);return val
+}
+function skyScan(a,n){
  const out=nine.map(()=>0),memo=[];
  function visit(used,k){
   if(used===FULL)return k===n;
@@ -389,7 +515,7 @@ function filterLine(t,a,n){
  return skyline(a,n)
 }
 function domains(b,r,trace){
- let m=b.map((d,i)=>d?bit(d):standard(b,i)),change=true;
+ let m=b.map((d,i)=>d?bit(d):standard(b,i,r)),change=true;
  while(change&&r.t){
   change=false;
   for(const {p,n} of r.lines){
@@ -403,14 +529,14 @@ function domains(b,r,trace){
  return m
 }
 function valid(b,r){
- return b.every((d,i)=>Number.isInteger(d)&&d>=1&&d<=9&&!peers[i].some(j=>b[j]===d))&&r.lines.every(({p,n})=>{
+ return b.every((d,i)=>Number.isInteger(d)&&d>=1&&d<=9&&!area(i,r).some(j=>b[j]===d))&&r.lines.every(({p,n})=>{
   let a=p.map(i=>b[i]);return r.t===1?a.every((d,j)=>!j||d>a[j-1]):r.t===2?Math.abs(a[0]-a[1])===1:visible(a)===n
  })
 }
 // 找到第二解就停止，搜尋超出預算的題目也不採用。
 function countSolutions(grid,r,budget=8000){
  let b=grid.slice(),total=0;
- if(b.some((d,i)=>d&&peers[i].some(j=>b[j]===d)))return 0;
+ if(b.some((d,i)=>d&&area(i,r).some(j=>b[j]===d)))return 0;
  function visit(){
   if(--budget<0){total=2;return}
   const m=domains(b,r);let best=-1,n=10;
@@ -432,7 +558,7 @@ function step(b,r,focus=-1){
  let order=empty;
  if(focus>=0&&!b[focus])order=[focus,...empty.filter(i=>i!==focus)];
  for(const i of order)if(size(m[i])===1)return {i,d:list[m[i]][0],line:tr[i]};
- for(let u=0;u<27;u++)for(let d of digits){
+ for(let u=0;u<(r.t===4?29:27);u++)for(let d of digits){
   let found=-1;
   for(let i of unit[u])if(m[i]&bit(d)){
    if(found>=0){found=-2;break}found=i
@@ -458,19 +584,25 @@ function rectangles(s){
  return shuffle(all)
 }
 function make(t,l){
- const target=([ [42,34,27],[37,29,22],[38,30,23],[38,30,23] ])[t][l];
+ const target=([ [39,30,25],[31,23,17],[38,30,23],[27,20,14],[36,26,21] ])[t][l];
  for(let attempt=0;attempt<60;attempt++){
-  let s=fullGrid(),r=constraints(t,s),g=s.slice();
+  let s=fullGrid(t),r=constraints(t,s),g=s.slice();
   if(t){
-   if(r.lines.length<[0,4,14,10][t])continue;
+   if(r.lines.length<[0,8,14,36,0][t])continue;
    let rect=rectangles(s).find(p=>logical(s.map((d,i)=>p.includes(i)?0:d),r));
    if(!rect)continue;
    rect.forEach(i=>g[i]=0)
+  }
+  if(t===3){
+   let batch=shuffle(cells.filter(i=>g[i])).slice(0,77-target)
+   batch.forEach(i=>g[i]=0)
+   while(!logical(g,r)&&batch.length){let i=batch.pop();g[i]=s[i]}
   }
   let left=g.filter(Boolean).length;
   const marked=new Set(r.lines.flatMap(x=>t===3?x.p.slice(0,2):x.p));
   let order=shuffle(cells),first=order.filter(i=>marked.has(i)).slice(0,12);
   for(let i of [...first,...order.filter(i=>!first.includes(i))]){
+   if(left<=target)break;
    if(!g[i])continue;
    g[i]=0;
    if(!logical(g,r))g[i]=s[i];
@@ -480,6 +612,26 @@ function make(t,l){
  }
  throw Error('未能產生合適題目，請再試一次。')
 }
+
+function examples(){
+const out={}
+function run(name,t,source,sol,lines=[]){
+ let g=source.replaceAll(' ','').split('').map(Number),s=sol.replaceAll(' ','').split('').map(Number),r={t,lines}
+ if(!g.every((d,i)=>!d||d===s[i])||!valid(s,r)||countSolutions(g,r)!==1||!logical(g,r))throw Error('範例檢核異常')
+ out[t]={g,s,r,l:1,sample:true}
+}
+run('standard',0,'006023500 010008009 003000080 100250000 608307201 000016004 050000400 700900010 004780900','896123547 215478369 473569182 137254896 648397251 529816734 951632478 782945613 364781925')
+let lines=[];
+['312234344','353332221','233123244','853542321'].forEach((v,j)=>[...v].forEach((n,i)=>{let p=unit[i+(j>=2?9:0)].slice();if(j%2)p.reverse();lines.push({p,n:+n})}))
+run('sky',3,'000000000 006000000 800400900 000003002 000704000 500600000 009007008 000000200 000000000','143976825 976825413 825431976 794513682 682794351 531682794 469257138 358169247 217348569',lines)
+let tubes=['31 21 12 13 14','17 18 29 39 49','43 34 35','36 47 57','74 63 53','67 76 75','93 92 81 71 61','79 89 98 97 96'].map(s=>({p:s.split(' ').map(n=>(+n[0]-1)*9+(+n[1]-1))}))
+run('thermo',1,'000052001 000800000 000000950 020000000 000326000 000000040 057000000 000007000 100560000','378952461 596841327 241673958 725418639 914326785 863795142 657184293 489237516 132569874',tubes)
+let diag=['800305000 300000250 000008004 000580967 000000000 759032000 900800000 081000005 000706003','812345679 374169258 596278314 123584967 468917532 759632841 937851426 681423795 245796183']
+
+run('diag',4,...diag)
+return out
+}
+const sampleSet=examples();
 
 const $=id=>document.getElementById(id),icons={
  pad:'M8 6h8c4 0 5 3 6 11 0 4-3 4-5 1l-2-2H9l-2 2c-2 3-5 3-5-1C3 9 4 6 8 6Z M6 11h4m-2-2v4m7-1h.2m2.4-2h.2',
@@ -505,16 +657,16 @@ const $=id=>document.getElementById(id),icons={
 }
 const icon=k=>`<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="${icons[k]}" ${k==='pause'?'style="stroke-width:3.4"':''}/></svg>`,
  opts=(a,i)=>a.map((n,j)=>`<option value="${j}" ${i===j?'selected':''}>${n}</option>`).join(''),
- short=['標準','溫度計','水滴','摩天樓'],
- water='水滴採公開題目《Raindrops》的相鄰連號規則，白點改畫成藍色水滴。電廠賽規仍待確認。',
- rules=['每一橫列、直欄與 3×3 宮都要填入 1 到 9，各出現一次。','從圓球端出發，沿線的數字要逐格變大，可以跳號。','水滴兩側的數字相差 1。沒有水滴的地方也可以連號。','從盤外數字往內看，每遇到更高的樓才算一棟。可見棟數要等於提示。'],
+ short=['標準','溫度計','水滴','摩天樓','對角線'],orderTypes=[0,4,3,1],allTypes=[0,4,3,1,2],
+ water='水滴採公開題目《Raindrops》的相鄰連號規則，白點改畫成藍色水滴。這是額外題型，不列入核二廠模擬卷。',
+ rules=['每一橫列、直欄與 3×3 宮都要填入 1 到 9，各出現一次。','從圓球端出發，沿線的數字要逐格變大，可以跳號。','水滴兩側的數字相差 1。沒有水滴的地方也可以連號。','從盤外數字往內看，每遇到更高的樓才算一棟。可見棟數要等於提示。','兩條長對角線也要各填 1～9，不能重複。中心格同時屬於兩條線。'],
  tips=[['先找空格最少的列、欄或宮，從剩下的數字開始排除。','點選盤面上的數字，找找看還有哪些宮缺這個數字。','同一宮內，某數只能在同一列時，該列其他宮就不能填它。'],
  [rules[1],'五格長的溫度計，球端最多是 5，末端至少是 5。','先找長溫度計，再用中間已知的數字往兩端推算。'],
  [rules[2],'水滴一側若是 1 或 9，另一側就只剩一種可能。','兩個不同的數字以水滴連到同一格，找出共同的相鄰數。'],
- [rules[3],'盤外提示為 1，表示第一棟就擋住了後面所有樓。','提示為 4 時，第一棟最高是 6，後面才排得下三棟更高的樓。']]
+ [rules[3],'盤外提示為 1，表示第一棟就擋住了後面所有樓。','提示為 4 時，第一棟最高是 6，後面才排得下三棟更高的樓。'],[rules[4],'先看正中央，交叉檢查兩條對角線、列、欄與宮。','某數在整條對角線只能放進同一宮時，這一宮的其他位置都能排除它。']]
 document.querySelectorAll('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.ic)))
 document.querySelectorAll('.picker').forEach(e=>e.insertAdjacentHTML('beforeend',icon('down')))
-$('type').innerHTML=opts(['標準數獨','溫度計數獨','水滴數獨（公開連號版）','摩天樓數獨'])
+$('type').innerHTML=allTypes.map(t=>'<option value="'+t+'">'+types[t]+(t===2?'（額外練習）':'')+'</option>').join('')
 $('diff').innerHTML=opts(levels)
 const buttons=cells.map(i=>{
  const e=document.createElement('button');e.className='cell';e.onclick=()=>select(i);$('grid').append(e);return e
@@ -523,7 +675,8 @@ const keys=digits.map(d=>{
  const e=document.createElement('button');e.innerHTML=d+'<small></small>';e.onclick=()=>input(d);$('keys').append(e);return e
 })
 const now=()=>Date.now(),time=ms=>{let s=Math.floor(Math.max(0,ms)/1000);return [Math.floor(s/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')},
- percent=(a,b)=>b?Math.round(a*100/b)+'%':'—',storage='sudokuPower.v1';
+ percent=(a,b)=>b?Math.round(a*100/b)+'%':'—',storage='nuclear2.sudoku.R2.v1';
+let E=null,archive=null,practiceGame=null,records=[],training={},paperDraft=null;
 let G,historyList=[],pref={sound:true,auto:true,mark:true,prune:true},paused=false,tipId=0,shown=[],hint=null,audioCtx,toastTimer,canSave=true,modalHold=false;
 function toast(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2700)}
 function tone(hz,length=.09){
@@ -538,7 +691,7 @@ function tone(hz,length=.09){
 }
 function elapsed(){return G.ms+(G.start?Math.max(0,now()-G.start):0)}
 function save(){
- try{localStorage.setItem(storage,JSON.stringify({pref,historyList,game:G.limit?G:{...G,ms:elapsed(),start:0}}));canSave=true}
+ try{localStorage.setItem(storage,JSON.stringify({pref,historyList,training,records,archive,paperDraft,E,game:E?practiceGame:G.limit?G:{...G,ms:elapsed(),start:0}}));canSave=true}
  catch{if(canSave)toast('瀏覽器限制儲存，進度僅保留在本次頁面。');canSave=false}
 }
 function freeze(){if(G.start&&!G.limit){G.ms=elapsed();G.start=0}}
@@ -547,7 +700,8 @@ function begin(){if(!G.started){G.started=true;G.start=now()}}
 function closeModal(){
  $('modal').close();modalHold=false;unfreeze()
 }
-function modal(title,body,hold=false){
+function modal(title,body,hold=false,wide=false){
+ $('modal').classList.toggle('wide',wide);
  freeze();$('toast').hidden=true;$('heading').textContent=title;$('content').innerHTML=body;
  modalHold=hold;$('close').hidden=hold;
  if(!$('modal').open)$('modal').showModal();
@@ -560,36 +714,37 @@ function confirmAction(title,msg,yes,cb){
  modal(title,`<p>${msg}</p><div class="row"><button class="plain" id="cancel">取消</button><button class="primary" id="yes">${yes}</button></div>`)
  $('cancel').onclick=closeModal;$('yes').onclick=()=>{closeModal();cb()}
 }
+function initial(q,limit=0){
+ return {...q,b:q.g.slice(),notes:cells.map(()=>0),sel:cells.filter(i=>!q.g[i]).sort((a,b)=>Math.hypot(row(a)-3,col(a)-4)-Math.hypot(row(b)-3,col(b)-4))[0],
+  pencil:false,seen:cells.map(()=>false),lastRight:0,stack:[],errors:0,hints:0,tries:0,mistakes:seq(9).fill(0),limit,ms:0,start:limit?now():0,started:!!limit,done:false,checkCount:0}
+}
 function create(t,l,limit=0,puzzle=null){
  try{
- const q=puzzle||make(t,l);
- G={...q,b:q.g.slice(),notes:cells.map(()=>0),sel:cells.filter(i=>!q.g[i]).sort((a,b)=>Math.hypot(row(a)-3,col(a)-4)-Math.hypot(row(b)-3,col(b)-4))[0],
-  pencil:false,seen:cells.map(()=>false),lastRight:0,stack:[],errors:0,hints:0,tries:0,mistakes:seq(9).fill(0),limit,ms:0,start:limit?now():0,started:!!limit,done:false,checkCount:0};
- setup();save()
+ G=initial(puzzle||make(t,l),limit);setup();save()
  }catch(e){toast(e.message)}
 }
 function setup(){
  paused=false;hint=null;shown=[];tipId=0;
  const {t}=G.r,live=G.limit&&!G.done;
- $('type').value=t;$('typeText').textContent=types[t];$('diff').value=G.l;$('diffText').textContent=levels[G.l]
- $('typeIcon').innerHTML=icon(['grid','thermo','drop','sky'][t])
+ $('type').value=t;$('typeText').textContent=types[t];$('diff').value=G.sample?'':G.l;$('diffText').textContent=G.sample?'例題':levels[G.l]
+ $('typeIcon').innerHTML=icon(['grid','thermo','drop','sky','x'][t])
  $('type').disabled=$('diff').disabled=!!live;
  $('new').innerHTML=live?icon('check')+'交卷':icon('refresh')+'新題目'
- $('practice').classList.toggle('active',!G.limit);$('race').classList.toggle('active',!!G.limit)
+ $('samples').classList.toggle('active',!!G.sample);$('practice').classList.toggle('active',!G.limit&&!G.sample);$('race').classList.toggle('active',!!G.limit)
  $('timeLabel').innerHTML=icon('clock')+(G.limit?'剩餘':'時間')
  $('pause').hidden=!!G.limit||G.done
  $('hintLabel').innerHTML=G.limit?icon('grid')+'尚空':icon('bulb')+'提示'
- $('printTitle').textContent=types[t]+'　'+levels[G.l]+'　　姓名 __________　用時 ________　'+rules[0]+(t?' '+rules[t]:'')
- drawRules();render();tip();tick()
+ $('printTitle').textContent=types[t]+'　'+(G.sample?'官方例題':levels[G.l])+'　　姓名 __________　用時 ________　'+rules[0]+(t?' '+rules[t]:'')
+ drawRules();setupExam();render();tip();tick()
 }
 function drawRules(){
  const {t,lines}=G.r;let path='',marks='';
- $('paper').classList.toggle('sky',t===3);$('paper').classList.toggle('water',t===2);
+ $('paper').classList.toggle('diag',t===4);$('paper').classList.toggle('sky',t===3);$('paper').classList.toggle('water',t===2);
  document.querySelectorAll('.clue').forEach(e=>e.remove())
  const x=i=>col(i)*100+50,y=i=>row(i)*100+50;
  for(const {p,n} of lines){
   const [a,b]=p;
-  if(t===1)path+=`<polyline points="${p.map(i=>[x(i),y(i)]).join(' ')}" stroke="#edaf7d" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${x(a)}" cy="${y(a)}" r="38" fill="#ffc993" stroke="#e9a262" stroke-width="4"/>`
+  if(t===1)path+=`<polyline points="${p.map(i=>[x(i),y(i)]).join(' ')}" stroke="#6bcd97" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${x(a)}" cy="${y(a)}" r="38" fill="#96e3b6" stroke="#43b487" stroke-width="4"/>`
   if(t===2)marks+=`<g transform="translate(${(x(a)+x(b))/2} ${(y(a)+y(b))/2}) scale(.84)"><path d="M0-19C-6-10-15-4-15 4A15 15 0 1 0 15 4C15-4 6-10 0-19Z" fill="#129ddd" stroke="white" stroke-width="4"/><path d="M-8 3Q-8 9-3 10" stroke="white" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>`
   if(t===3){
    const e=document.createElement('button');e.className='clue';e.textContent=n;
@@ -604,6 +759,7 @@ function drawRules(){
 }
 function tip(){
  const t=G.r.t;
+ if(E){examTip();return}
  $('tipNext').hidden=!!G.limit&&!G.done;if($('tipNext').hidden){$('tipTitle').textContent=G.limit===60000?'60 秒衝刺':'限時作答';$('tip').textContent=G.limit===60000?'盡量填對更多格。時間到會自動交卷，再回頭練習卡住的步驟。':'計時中不顯示對錯。完成後記得交卷，時間到也會自動結算。';return} $('tipTitle').textContent=tipId===0&&t===2?'水滴・公開連號版':tipId===0&&t?'題型規則':'教練小提醒';
  $('tip').textContent=tips[t][tipId]
 }
@@ -612,28 +768,28 @@ function render(){
  const {b,g,r,sel,pencil,done,limit}=G,live=limit&&!done,v=b[sel];
  $('cover').hidden=!paused;
  $('pause').innerHTML=icon(paused?'play':'pause');$('pause').title=paused?'繼續':'暫停';$('pause').setAttribute('aria-label',$('pause').title)
- $('errors').textContent=live?'—':G.errors;$('hints').textContent=limit?b.filter(d=>!d).length:G.hints
+ $('errors').textContent=E?E.items.filter(q=>q.b.every(Boolean)).length:live?'—':G.errors;$('hints').textContent=limit?b.filter(d=>!d).length:G.hints
  $('note').classList.toggle('on',pencil);$('note').setAttribute('aria-pressed',pencil)
  for(let k of ['undo','erase','note','check','hint'])$(k).disabled=paused||(done&&k!=='hint')
- $('check').disabled||=!!live;
+ $('check').disabled||=!!live&&!E?.paper;
  $('undo').disabled||=!G.stack.length
- $('hint').innerHTML=done?icon('chart')+'查看成績':live?icon('cup')+'交卷結算':icon('bulb')+'智慧提示'
+ $('hint').innerHTML=E?icon('grid')+'全卷進度':done?icon('chart')+'查看成績':live?icon('cup')+'交卷結算':icon('bulb')+'智慧提示'
  $('sound').innerHTML=icon(pref.sound?'sound':'mute');$('sound').title=pref.sound?'關閉音效':'開啟音效';$('sound').setAttribute('aria-label',$('sound').title)
  $('guide').hidden=!hint;$('advice').hidden=!!hint
  buttons.forEach((e,i)=>{
-  const wrong=b[i]&&b[i]!==G.s[i]&&!live&&(done||pref.auto||shown.includes(i)),related=pref.mark&&peers[sel].includes(i)
-  e.className='cell'+(!g[i]?' user':'')+(related?' related':'')+(pref.mark&&v&&b[i]===v?' same':'')+(hint?.targets.includes(i)?' target':'')+(hint?.evidence.includes(i)?' evidence':'')+(sel===i?' selected':'')+(wrong?' wrong':'')
+  const wrong=b[i]&&b[i]!==G.s[i]&&!live&&(done||pref.auto||shown.includes(i)),related=!E&&pref.mark&&area(sel,r).includes(i)
+  e.className='cell'+(r.t===4&&dx[i].length?' diagonal':'')+(!g[i]?' user':'')+(related?' related':'')+(!E&&pref.mark&&v&&b[i]===v?' same':'')+(hint?.targets.includes(i)?' target':'')+(hint?.evidence.includes(i)?' evidence':'')+(sel===i?' selected':'')+(wrong?' wrong':'')
   const notes=G.notes[i];
-  let html=b[i]?`<span>${b[i]}</span>`:notes?`<span class="notes">${digits.map(d=>`<i class="${d===v&&pref.mark?'lit':''}">${notes&bit(d)?d:''}</i>`).join('')}</span>`:'';
+  let html=b[i]?`<span>${b[i]}</span>`:notes?`<span class="notes">${digits.map(d=>`<i class="${d===v&&!E&&pref.mark?'lit':''}">${notes&bit(d)?d:''}</i>`).join('')}</span>`:'';
   if(e.innerHTML!==html)e.innerHTML=html
   e.tabIndex=sel===i?0:-1;e.setAttribute('aria-label',coord(i)+(b[i]?(g[i]?' 題目 ':' 已填 ')+b[i]:notes?' 筆記 '+list[notes].join('、'):' 空格')+(wrong?' 錯誤':''))
  })
- document.querySelectorAll('.clue').forEach((e,j)=>{e.classList.toggle('on',r.lines[j].p.includes(sel));e.disabled=paused})
+ document.querySelectorAll('.clue').forEach((e,j)=>{e.classList.toggle('on',!E&&r.lines[j].p.includes(sel));e.disabled=paused})
  keys.forEach((e,j)=>{
   let left=Math.max(0,9-b.filter(d=>d===j+1).length);
-  e.querySelector('small').textContent=left;e.classList.toggle('finished',!left)
-  e.classList.toggle('chosen',pencil&&!v?!!(G.notes[sel]&bit(j+1)):v===j+1);
-  e.disabled=paused||done;e.setAttribute('aria-label',`${j+1}，剩 ${left} 格`)
+  e.querySelector('small').textContent=left;e.classList.toggle('finished',!E&&!left)
+  e.classList.toggle('chosen',!E&&pencil&&!v?!!(G.notes[sel]&bit(j+1)):!E&&v===j+1);
+  e.disabled=paused||done;e.setAttribute('aria-label',E?String(j+1):`${j+1}，剩 ${left} 格`)
  })
 }
 function select(i){if(paused)return;G.sel=i;if(!G.done)begin();render()}
@@ -660,10 +816,11 @@ function input(d){
     G.lastRight=stamp;G.seen[i]=true
    }
    if(bad){G.errors++;G.mistakes[box(i)]++}
-   if(pref.prune&&(G.limit||!pref.auto||!bad))for(let j of peers[i])G.notes[j]&=~bit(d)
+   if(!E&&pref.prune&&(G.limit||!pref.auto||!bad))for(let j of area(i,G.r))G.notes[j]&=~bit(d)
    tone(!G.limit&&pref.auto&&bad?165:560)
   }
  }
+ if(E){examProgress(true);if(E.paper&&d&&!G.pencil){const next=cells.find(k=>k>i&&!G.b[k]);if(next!=null)G.sel=next}}
  if(!G.limit&&G.b.every(Boolean)){
   if(valid(G.b,G.r))return finish()
   shown=errors();toast('已填滿，請檢查標紅的格子。')
@@ -672,16 +829,16 @@ function input(d){
 }
 function undo(){
  if(blocked()||!G.stack.length)return;
- let a=G.stack.pop();G.sel=a.i;G.b[a.i]=a.d;G.notes=a.notes;shown=[];hint=null;render();save()
+ let a=G.stack.pop();G.sel=a.i;G.b[a.i]=a.d;G.notes=a.notes;shown=[];hint=null;if(E)examProgress(true);render();save()
 }
-function pencil(){if(blocked())return;G.pencil=!G.pencil;render();save()}
+function pencil(){if(blocked()||E?.paper)return;G.pencil=!G.pencil;render();save()}
 function errors(){return cells.filter(i=>G.b[i]&&G.b[i]!==G.s[i])}
 function check(){
  if(blocked()||G.limit)return;
  begin();shown=errors();G.checkCount++;render();save();toast(shown.length?`有 ${shown.length} 格需修正，已標紅。`:'目前填入的數字都正確。')
 }
 function pause(){if(G.limit||G.done)return;paused=!paused;if(paused)freeze();else unfreeze();render();save()}
-$('undo').onclick=undo;$('erase').onclick=()=>input(0);$('note').onclick=pencil;$('check').onclick=check
+$('undo').onclick=undo;$('erase').onclick=()=>input(0);$('note').onclick=pencil;$('check').onclick=()=>E?.paper?pasteAnswer():check()
 $('pause').onclick=$('resume').onclick=pause
 $('sound').onclick=()=>{pref.sound=!pref.sound;tone(700);render();save()}
 
@@ -721,20 +878,20 @@ function explainRemoval(line,i,answer){
 function hintInfo(a){
  const {i,d,u,line,tr}=a,b=G.b;
  if(u!==undefined){
-  const spots=unit[u].filter(k=>!b[k]&&k!==i),evidence=[...new Set(spots.flatMap(k=>peers[k].filter(j=>b[j]===d)))],
-  variant=spots.filter(k=>standard(b,k)&bit(d));
-  let detail=variant.length?variant.map(k=>coord(k)).join('、')+' 還要用花式線索排除。'+lineWhy(tr[variant[0]],variant[0]):'綠色的相同數字會封鎖同列、同欄與同宮的空格。'
+  const spots=unit[u].filter(k=>!b[k]&&k!==i),evidence=[...new Set(spots.flatMap(k=>area(k,G.r).filter(j=>b[j]===d)))],
+  variant=spots.filter(k=>standard(b,k,G.r)&bit(d));
+  let detail=variant.length?variant.map(k=>coord(k)).join('、')+' 還要用花式線索排除。'+lineWhy(tr[variant[0]],variant[0]):(G.r.t===4?'綠色的同數會排除同列、同欄、同宮或同一條對角線的格子。':'綠色的相同數字會封鎖同列、同欄與同宮的空格。')
   return {title:'唯一位置',targets:unit[u],evidence,steps:[`只看黃色的${uname(u)}，找一個其他位置都被封鎖的缺數。`,`追蹤數字 ${d}。${detail}`,`數字 ${d} 在${uname(u)}只能出現一次。劃掉受限的位置，剩下哪一格？`]}
  }
  if(line)return {title:['','溫度計界線','連號交集','視線排除'][G.r.t],targets:line.p,evidence:line.p.filter(k=>b[k]),steps:[
   `看${coord(i)}。先只用列、欄與宮篩出候選數，再檢查標色的線索。`,
   lineWhy(line,i),explainRemoval(line,i,d)]}
- const groups=[row(i),col(i)+9,box(i)+18].sort((a,b)=>unit[a].filter(j=>!b[j]).length-unit[b].filter(j=>!b[j]).length),
+ const groups=[row(i),col(i)+9,box(i)+18,...(G.r.t===4?dx[i]:[])].sort((a,b)=>unit[a].filter(j=>!b[j]).length-unit[b].filter(j=>!b[j]).length),
  first=groups[0],missing=digits.filter(v=>!unit[first].some(j=>b[j]===v)),
- evidence=peers[i].filter(k=>b[k]&&(missing.includes(b[k])||unit[first].includes(k)))
+ evidence=area(i,G.r).filter(k=>b[k]&&(missing.includes(b[k])||unit[first].includes(k)))
  return {title:missing.length===1?'最後一格':'唯一候選數',targets:unit[first],evidence,
   steps:[`從${uname(first)}開始，觀察藍框的${coord(i)}，先找出還沒出現的數字。`,
-   missing.length===1?'這裡只缺一個數。把綠色的數字從 1 到 9 逐一劃掉。':`這個區域缺 ${join(missing)}。再看${uname(groups[1])}與${uname(groups[2])}，排除已出現的候選數。`,
+   missing.length===1?'這裡只缺一個數。把綠色的數字從 1 到 9 逐一劃掉。':`這個區域缺 ${join(missing)}。再看${groups.slice(1).map(uname).join('、')}，排除已出現的候選數。`,
    missing.length===1?'也能用 45 減掉這八格的總和，再檢查另兩個區域。':`綠格是排除依據。劃掉 ${join(missing.filter(v=>v!==d))} 後，哪個數還能留在藍框？`]}
 }
 function showHint(){
@@ -742,7 +899,7 @@ function showHint(){
  if(hint)return nextHint();
  begin();let bad=errors()
  if(bad.length){
-  let i=bad[0],dup=peers[i].filter(j=>G.b[j]===G.b[i]);shown=bad;G.sel=i
+  let i=bad[0],dup=area(i,G.r).filter(j=>G.b[j]===G.b[i]);shown=bad;G.sel=i
   hint={title:'回查誤填',targets:[i],evidence:dup,steps:[`${coord(i)}與完整解不相符。${dup.length?'綠格已有相同數字。':'先清除此格，重新找出同列、同欄、同宮缺少的數字。'}`]}
  }else{
   const a=step(G.b,G.r,G.sel);if(!a)return toast('請先檢查目前盤面。')
@@ -757,15 +914,16 @@ function drawHint(){
  $('guide').innerHTML=`<div class="split"><h3>${h.title}　<small>${h.j+1} / ${h.steps.length}</small></h3><button id="hideHint" class="round" aria-label="關閉提示">${icon('x')}</button></div><p>${h.steps[h.j]}</p><button class="soft" id="nextHint">${h.j+1<h.steps.length?'再提示一步':'自己試試'}</button>`
  $('hideHint').onclick=()=>{hint=null;render()};$('nextHint').onclick=nextHint
 }
-function expired(){if(G.limit&&!G.done&&elapsed()>=G.limit){finish(true);return true}return false}
+function expired(){if(E){if(!E.paper&&now()-E.start>=duration){endExam(true);return true}return false}if(G.limit&&!G.done&&elapsed()>=G.limit){finish(true);return true}return false}
 function tick(){
  if(!G||expired())return;
+ if(E){timeExam();return}
  const left=G.limit?G.limit-elapsed():elapsed()
  $('clock').textContent=time(left+(G.limit&&left>0?999:0));$('clock').classList.toggle('warning',!!G.limit&&left<=60000)
 }
 function snapshot(){
  const total=G.g.filter(v=>!v).length,ok=cells.filter(i=>!G.g[i]&&G.b[i]===G.s[i]).length;
- return {t:G.r.t,l:G.l,limit:G.limit,total,ok,ms:G.ms,tries:G.tries,errors:G.errors,wrong:errors().length,hints:G.hints,checks:G.checkCount,continued:!!G.continued,miss:G.mistakes,at:now()}
+ return {t:G.r.t,l:G.l,limit:G.limit,total,ok,ms:G.ms,tries:G.tries,errors:G.errors,wrong:errors().length,hints:G.hints,checks:G.checkCount,sample:!!G.sample,continued:!!G.continued,miss:G.mistakes,at:now()}
 }
 function finish(timeout=false){
  if(G.done)return;
@@ -789,17 +947,17 @@ function result(){
  let a=G.result;
  const sprint=a.limit===60000,best=Math.max(0,...historyList.filter(q=>q.limit===60000&&q.t===a.t&&q.l===a.l).map(q=>q.ok));
  const stop=G.slow&&G.slow.gap>=3000?G.slow:null;
- modal(a.total===a.ok?'解題成功！':G.timeout?'時間到':'已交卷',`<div class="result">${types[a.t]} · ${levels[a.l]}</div>`+
+ modal(a.total===a.ok?'解題成功！':G.timeout?'時間到':'已交卷',`<div class="result">${types[a.t]} · ${a.sample?'官方例題':levels[a.l]}</div>`+
  metrics([[time(a.ms),'作答時間'],[a.ok+' / '+a.total,'答對格數'],[rate(a),'落筆正確率']])+`<div class="box"><h3>${sprint?'60 秒衝刺 · 同題型同級最佳 '+best+' 格':'教練回饋'}</h3><p>${feedback(a)}</p>${stop?`<p>最長有 ${(stop.gap/1000).toFixed(1)} 秒沒有填對新格，接著解出了${coord(stop.i)}。</p><button class="plain" id="replay">回到這一步重練</button>`:''}</div>
  <p>${a.continued?'接續練習，':a.ok?'平均每格 '+speed(a)+'，':''}累計誤填 ${a.errors} 次。${a.limit?`交卷時錯 ${a.wrong} 格、空白 ${a.total-a.ok-a.wrong} 格。`:`提示 ${a.hints} 次，檢查 ${a.checks} 次。`}</p>
  <div class="row"><button id="review" class="plain">回看盤面</button><button id="redo" class="soft">${a.ok===a.total?'重練本題':'接續練習'}</button></div><button id="again" class="primary">${a.limit?'再比一場':'下一題'}</button>`)
  $('review').onclick=closeModal;
  if(stop)$('replay').onclick=()=>{
-  const {g,s,r,l}=G;closeModal();create(r.t,l,0,{g,s,r,l})
+  const {g,s,r,l,sample}=G;closeModal();create(r.t,l,0,{g,s,r,l,sample})
   G.b=stop.b.slice();G.seen=G.b.map(Boolean);G.sel=stop.i;G.continued=true;render();save();toast('已還原填對前的盤面並清除誤填，試著再推一次。')
  }
  $('redo').onclick=()=>{
-  let {g,s,r,l,b}=G;closeModal();create(r.t,l,0,{g,s,r,l})
+  let {g,s,r,l,b,sample}=G;closeModal();create(r.t,l,0,{g,s,r,l,sample})
   if(a.ok<a.total){G.b=b.map((d,i)=>d===s[i]?d:0);G.seen=G.b.map(Boolean);G.sel=G.b.indexOf(0);G.continued=true;render();save();toast('已保留正確數字，接續練習不列入速度統計。')}
  }
  $('again').onclick=()=>{closeModal();create(a.t,a.l,a.limit)}
@@ -808,23 +966,23 @@ function submit(){
  if(expired())return;
  confirmAction('確認交卷？',`尚有 ${G.b.filter(d=>!d).length} 格空白。確認後立即計分，倒數仍在進行。`,'確定交卷',()=>{if(!expired())finish()})
 }
-$('hint').onclick=()=>G.done?result():G.limit?submit():showHint()
+$('hint').onclick=()=>E?overview():G.done?result():G.limit?submit():showHint()
 function replace(cb){
  if(G.limit&&!G.done)return submit();
  if(!G.done&&(G.stack.length||G.tries||G.hints))confirmAction('更換題目？','這一局的進度將被取代，不會列入訓練紀錄。','更換題目',cb)
  else cb()
 }
 function switchPuzzle(t,l){ if(document.activeElement?.tagName==='SELECT')document.activeElement.blur();
- $('type').value=G.r.t;$('diff').value=G.l;
+ $('type').value=G.r.t;$('diff').value=G.sample?'':G.l;
  replace(()=>create(t,l))
 }
 $('type').onchange=()=>switchPuzzle(+$('type').value,G.l)
 $('diff').onchange=()=>switchPuzzle(G.r.t,+$('diff').value)
-$('new').onclick=()=>switchPuzzle(G.r.t,G.l)
-$('practice').onclick=()=>{if(G.limit||G.done)switchPuzzle(G.r.t,G.l);else if(paused)pause();else toast('已在自由練習。點選格子開始計時。')}
-$('race').onclick=()=>{
+$('new').onclick=()=>E?submitExam():switchPuzzle(G.r.t,G.l)
+$('practice').onclick=()=>{if(E)return overview();if(G.sample)return switchPuzzle(G.r.t,G.l);if(G.limit||G.done)switchPuzzle(G.r.t,G.l);else if(paused)pause();else toast('已在自由練習。點選格子開始計時。')}
+function sprintMenu(){
  if(G.limit&&!G.done)return toast('競賽進行中，填完後請按交卷。')
- modal('模擬競賽',`<div class="row"><label>題型<select id="rt">${opts(types,G.r.t)}</select></label><label>難度<select id="rl">${opts(levels,G.l)}</select></label></div>
+ modal('單題限時練習',`<div class="row"><label>題型<select id="rt">${allTypes.map(k=>`<option value="${k}" ${k===G.r.t?'selected':''}>${types[k]}${k===2?'（額外）':''}</option>`).join('')}</select></label><label>難度<select id="rl">${opts(levels,G.l)}</select></label></div>
  <div class="row"><button id="sprint" class="soft">60 秒衝刺</button><button id="ten" class="soft">10 分鐘模擬</button></div><label>限時（1 至 60 分鐘）<input id="mins" type="number" required min="1" max="60" step="1" value="${G.limit?G.limit/60000:10}"></label>
  <div class="box" id="raceRules"></div><p>單題計時，填完請交卷。時間到自動結算，依答對格數與用時評估。不提供暫停、提示或即時對錯。</p>
  <p class="sub">自訂模擬，非官方賽制。開始後會取代目前進度，離開頁面仍會倒數。</p><button class="primary" id="startRace">${icon('cup')}開始競賽</button>`)
@@ -840,6 +998,7 @@ $('race').onclick=()=>{
  }
 }
 $('config').onclick=()=>{
+ if(E)return overview()
  const live=G.limit&&!G.done;
  modal('練習設定',Object.entries({auto:'即時標示誤填',mark:'標示相關格與相同數字',prune:'填入後移除同區相同筆記',sound:'操作音效'}).map(([k,v])=>`<label class="split">${v}<input type="checkbox" id="cfg${k}" ${pref[k]?'checked':''} ${live&&k==='auto'?'disabled':''}></label>`).join('')+
  `<div class="box"><h3>操作速查</h3><p>方向鍵移動，1～9 填數，N 切換筆記，Delete 清除，Ctrl＋Z 復原，H 提示，空白鍵暫停。數字鍵下方的小字表示盤面還缺幾個。</p><p>練習從點格或首次輸入計時。誤填次數包含已修正的輸入。</p></div>
@@ -848,13 +1007,13 @@ $('config').onclick=()=>{
  for(const k in pref)$('cfg'+k).onchange=e=>{pref[k]=e.target.checked;shown=[];render();save()}
  if(!live){
   $('print').onclick=()=>{closeModal();window.print()}
-  $('restart').onclick=()=>{const {g,s,r,l}=G;closeModal();replace(()=>create(r.t,l,0,{g,s,r,l}))}
+  $('restart').onclick=()=>{const {g,s,r,l,sample}=G;closeModal();replace(()=>create(r.t,l,0,{g,s,r,l,sample}))}
  }
 }
 
 function stats(filter=0){
  let arr=historyList.filter(a=>filter===0||(filter===1?!a.limit:!!a.limit)),whole=arr.filter(a=>!a.continued&&a.limit!==60000),sum=(a,k)=>a.reduce((v,e)=>v+e[k],0)
- const group=seq(4).map(t=>{
+ const group=allTypes.map(t=>{
   const all=whole.filter(a=>a.t===t),ok=sum(all,'ok'),tries=sum(all,'tries'),errs=sum(all,'errors'),ms=sum(all,'ms');
   return {t,ms,ok,tries,errors:errs,n:all.length,done:all.filter(a=>a.ok===a.total).length,avg:ok?ms/ok:Infinity}
  }).filter(a=>a.n)
@@ -866,15 +1025,15 @@ function stats(filter=0){
  }
  modal('訓練紀錄',`<div class="tabs" id="filters">${['全部','自由練習','模擬競賽'].map((v,j)=>`<button class="${j===filter?'on':''}">${v}</button>`).join('')}</div>`+
  (!arr.length?`<div class="box" style="text-align:center"><svg width="96" height="104" style="margin:auto"><use href="#bot"/></svg><h3>還沒有${['','練習','競賽'][filter]}成績</h3><p>完成練習或交卷後，這裡會顯示速度、正確率與常錯區域。</p></div>`:
- (arr.some(a=>a.limit===60000)?'<div class="box"><h3>60 秒衝刺 · 最多答對格數</h3>'+seq(4).flatMap(t=>seq(3).map(l=>{const x=arr.filter(a=>a.limit===60000&&a.t===t&&a.l===l);return x.length?`<div class="split"><span>${short[t]} · ${levels[l]}</span><b>${Math.max(...x.map(a=>a.ok))} 格</b></div>`:''})).join('')+'</div>':'')+
+ (arr.some(a=>a.limit===60000)?'<div class="box"><h3>60 秒衝刺 · 最多答對格數</h3>'+allTypes.flatMap(t=>seq(3).map(l=>{const x=arr.filter(a=>a.limit===60000&&a.t===t&&a.l===l);return x.length?`<div class="split"><span>${short[t]} · ${levels[l]}</span><b>${Math.max(...x.map(a=>a.ok))} 格</b></div>`:''})).join('')+'</div>':'')+
  (group.length?metrics([[whole.length,'整題局數'],[percent(sum(whole,'tries')-sum(whole,'errors'),sum(whole,'tries')),'落筆正確率'],[sum(whole,'hints'),'提示次數']])+`<table><thead><tr><th>題型</th><th>全對／局數</th><th>每格用時</th><th>正確率</th></tr></thead><tbody>${group.map(a=>`<tr><td>${short[a.t]}</td><td>${a.done} / ${a.n}</td><td>${speed(a)}</td><td>${rate(a)}</td></tr>`).join('')}</tbody></table>${weak}`:'')+
- `<h3>最近十局</h3>${arr.slice(0,10).map(a=>`<div><div class="split"><b>${short[a.t]} · ${levels[a.l]} · ${a.continued?'接續':a.limit===60000?'衝刺':a.limit?'競賽':'練習'}</b><span>${time(a.ms)}　${a.ok}/${a.total} 格</span></div><div class="track"><div style="width:${percent(a.ok,a.total)}"></div></div><div class="split sub"><span>${new Date(a.at).toLocaleDateString('zh-TW')}</span><span>誤填 ${a.errors}　提示 ${a.hints}　${rate(a)}</span></div></div>`).join('')}
+ `<h3>最近十局</h3>${arr.slice(0,10).map(a=>`<div><div class="split"><b>${short[a.t]} · ${a.sample?'官方例題':levels[a.l]} · ${a.continued?'接續':a.limit===60000?'衝刺':a.limit?'競賽':'練習'}</b><span>${time(a.ms)}　${a.ok}/${a.total} 格</span></div><div class="track"><div style="width:${percent(a.ok,a.total)}"></div></div><div class="split sub"><span>${new Date(a.at).toLocaleDateString('zh-TW')}</span><span>誤填 ${a.errors}　提示 ${a.hints}　${rate(a)}</span></div></div>`).join('')}
  <p class="sub">整題統計不含接續練習及 60 秒衝刺。每格用時為總用時除以答對格數。落筆正確率計入每次填數，復原也保留紀錄。不同難度合併計算，樣本少時僅供參考。</p>`))
  Array.from($('filters').children).forEach((b,i)=>b.onclick=()=>stats(i))
  if($('trainWeak'))$('trainWeak').onclick=()=>{const t=+$('trainWeak').dataset.t;closeModal();switchPuzzle(t,G.l)}
 }
 function available(){if(G.limit&&!G.done){toast('請先完成這場競賽。');return false}return true}
-$('stats').onclick=()=>{if(available())stats()}
+$('stats').onclick=()=>{if(available())historyHub()}
 // 每個例題逐步改變圖面，只有完成當前推論才會前進。
 const lessons=[
  [['橫列還缺哪兩個數？',['2、6','2、8','6、9'],0,'這一列已有 1、3、4、5、7、8、9，從 1 到 9 依序刪掉它們。'],
@@ -891,22 +1050,22 @@ const lessons=[
  ['現在看完整排，左側提示應該是幾？',['2','3','4'],1,'只數一路刷新高度紀錄的樓。看到 9 後可以停止。']]
 ]
 function figure(t,j,solved){
- const k=j+Number(solved);
+ const k=j+Number(solved);if(t===4)return diagLesson(k);
  if(!t)return `<div class="tiles">${[1,k>=2?2:'?',3,4,5,7,k===3?6:'?',8,9].map((v,i)=>`<b class="${(i===1&&k<2)||(i===6&&k>=2)?'ask':''}">${v}</b>`).join('')}</div>${k>=1?'<center>第 2 欄 ↓　已有 6</center>':''}`
  const values=t===1?[k>=2?3:'?',k===3?4:'?',k>=1?5:'?','?']:t===2?[5,k>=2?6:'?',k>=1?7:'?',k===3?8:'?']:[4,2,7,3,5,9,8,1,6]
  return `<svg class="diagram" viewBox="0 0 400 135" font-family="Arial" font-size="25" text-anchor="middle" fill="#173456">`+
  (t===3?`<path d="M1 100H32L24 92M32 100L24 108" stroke="#1966e9" stroke-width="3" fill="none"/>`+values.map((n,i)=>`<rect x="${42+i*39}" y="${111-n*11}" width="32" height="${n*11}" rx="4" fill="${i===0||i===2&&k>=2||i===5&&k>=3?'#2b7fe7':'#bed2e6'}"/><text font-size="19" x="${58+i*39}" y="131">${n}</text>`).join(''):
  values.map((n,i)=>`<rect x="${40+80*i}" width="80" height="80" y="27" fill="white" stroke="#93acc5"/>`).join('')+
- (t===1?'<path d="M80 67H320" stroke="#ffcd99" stroke-width="21" stroke-linecap="round"/><circle cx="80" cy="67" r="30" fill="#ffcd99"/>':[120,...(k?[200]:[])].map(x=>`<path transform="translate(${x} 66)" fill="#129ddd" d="M0-16Q-12-2-12 3a12 12 0 1 0 24 0Q12-2 0-16Z"/>`).join(''))+
+ (t===1?'<path d="M80 67H320" stroke="#85dcae" stroke-width="21" stroke-linecap="round"/><circle cx="80" cy="67" r="30" fill="#85dcae"/>':[120,...(k?[200]:[])].map(x=>`<path transform="translate(${x} 66)" fill="#129ddd" d="M0-16Q-12-2-12 3a12 12 0 1 0 24 0Q12-2 0-16Z"/>`).join(''))+
  values.map((n,i)=>`<text x="${80+i*80}" y="76">${n}</text>`).join(''))+'</svg>'
 }
 function learn(t=G.r.t,j=0){
  let [question,choices,correct,why]=lessons[t][j]
- modal('解題教室',`<div class="tabs" id="lessons">${short.map((v,k)=>`<button class="${t===k?'on':''}">${v}</button>`).join('')}</div><p>${t?'遵守標準數獨規則，並加上以下條件。':''}${rules[t]}</p>${t===2?`<small class="sub">${water}</small>`:''}
- <div class="box"><div class="split"><h3>${['交叉排除','上下界','連號交集','遮擋與視線'][t]}</h3><small>第 ${j+1} / 3 步</small></div><div id="figure">${figure(t,j,false)}</div><p>${question}</p></div>
+ modal('解題教室',`<div class="tabs" id="lessons">${allTypes.map(k=>`<button class="${t===k?'on':''}">${short[k]}</button>`).join('')}</div><p>${t?'遵守標準數獨規則，並加上以下條件。':''}${rules[t]}</p>${t===2?`<small class="sub">${water}</small>`:''}
+ <div class="box"><div class="split"><h3>${['交叉排除','上下界','連號交集','遮擋與視線','對角線交叉排除'][t]}</h3><small>第 ${j+1} / 3 步</small></div><div id="figure">${figure(t,j,false)}</div><p>${question}</p></div>
  <div class="row quiz" id="quiz">${choices.map(v=>`<button>${v}</button>`).join('')}</div><p id="reason" role="status">選一個答案，試著推理下一步。</p><button id="next" class="primary" disabled>${j===2?'開始練習'+short[t]+'題':'下一步'}</button>
  <details><summary>速解筆記與公開規則</summary><p>${tips[t].slice(1).join('')}</p><p>每題都從基本排除開始。先找只差一格的行列，再找某數只能放在一個位置的宮。遇到瓶頸時，先記兩個候選數的格子。</p><p>連網參考資料　<a href="https://logic-masters.de/DSM/2021/dokumente/DSM_2021_Anleitung.pdf" target="_blank" rel="noopener">標準與溫度計</a> · <a href="https://www.youtube.com/watch?v=b827ZmhKF5Q" target="_blank" rel="noopener">水滴公開題</a> · <a href="https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?id=000V59" target="_blank" rel="noopener">摩天樓</a></p></details>`)
- Array.from($('lessons').children).forEach((e,k)=>e.onclick=()=>learn(k))
+ Array.from($('lessons').children).forEach((e,k)=>e.onclick=()=>learn(allTypes[k]))
  Array.from($('quiz').children).forEach((e,k)=>e.onclick=()=>{
   if(!$('next').disabled)return;
   let ok=k===correct;e.className=ok?'good':'bad';tone(ok?740:190)
@@ -915,7 +1074,351 @@ function learn(t=G.r.t,j=0){
  })
  $('next').onclick=()=>{if(j!==2)learn(t,j+1);else{closeModal();if(t!==G.r.t||G.done)switchPuzzle(t,G.l);else if(paused)pause()}}
 }
-$('learn').onclick=()=>{if(available())learn()}
+$('learn').onclick=()=>{if(available())academy(G.r.t)}
+
+// 團體模擬。草稿、作答中及最後一次交卷分開保存。
+const duration=9000000, num=i=>String(i+1).padStart(2,'0'),point=i=>i<6?10:i<9?30:50,level=i=>i<6?0:i<9?1:2,
+ owners=['A','B','C','共同'], teamSelect=(v,id)=>`<select aria-label="負責人" id="${id}">${opts(owners,v)}</select>`,
+ fullTime=ms=>ms==null?'—':[Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60].map(n=>String(n).padStart(2,'0')).join(':'),
+ on=(id,cb)=>{if($(id))$(id).onclick=cb},
+ bind=(attr,cb)=>document.querySelectorAll('#content [data-'+attr+']').forEach(el=>el.onclick=()=>cb(+el.getAttribute('data-'+attr))),
+ tag=(val,desc)=>`<span class="tag">${desc} ${val}</span>`,
+ examMenu=()=>{
+ if(E)return overview()
+ if(!available())return
+ modal('核二廠團體模擬',`<div class="banner"><b>3 人協作　150 分鐘　200 分</b><p>簡單 6 題 × 10 分　中等 3 題 × 30 分　困難 1 題 × 50 分</p></div>
+ <p>整題全對才得分，同分比交卷時間。可在同一台裝置換題分工，或列印給三人同步作答。正式比賽一律使用紙本，禁止使用電子設備。</p>
+ ${paperDraft?`<div class="box"><b>已備妥試卷 ${paperDraft.id}</b><button class="primary" id="openDraft">開啟試卷與列印</button></div>`:''}
+ <button class="${paperDraft?'soft':'primary'}" id="plan">${icon('cup')}設定十題與分工</button>
+ <div class="row"><button class="plain" id="speed">單題計時／衝刺</button>${archive?'<button class="plain" id="lastExam">上次交卷</button>':''}</div>
+ <details><summary>分工建議與比賽提醒</summary><p>前 5 分鐘分題，至第 35 分鐘每人先完成兩題簡單題，第 75 分鐘前各完成一題中等題。接著主攻困難題並交叉驗算，保留最後 15 分鐘核對答案卷。這是建議配速，可依強項調整。</p><p>題本可註記，答案卷只寫清楚的正解。另有各題最快正確解題獎，不併入團體總分。</p></details>`)
+ on('openDraft',draftMenu);on('plan',plan);on('speed',sprintMenu);on('lastExam',report)
+}
+$('race').onclick=examMenu
+function plan(){
+ const ts=[0,4,1,3,0,4,3,1,4,3]
+ modal('安排十題與分工',`<p class="sub">R2 未指定各題型的數量與順序。此處依難度分為 6、3、1 題，題型可自行指定。</p>
+ <div class="assign"><b>題號</b><b>難度</b><b>題型</b><b>負責</b>
+ ${ts.map((t,i)=>`<b>${num(i)}</b><span>${levels[level(i)]} ${point(i)} 分</span><select id="pick${i}" aria-label="第 ${i+1} 題">${orderTypes.map(j=>`<option value="${j}" ${t===j?'selected':''}>${short[j]}</option>`).join('')}</select>${teamSelect(i===9?3:i%3,'who'+i)}`).join('')}</div>
+ <div class="row"><button id="random" class="soft">打亂題型</button><button class="primary" id="generate">產生試卷</button></div>
+ ${paperDraft?'<small>產生後會取代上一份未交卷的題本，已列印的舊卷將無法再用此題本批改。</small>':''}`,false,true)
+ on('random',()=>shuffle(ts).forEach((t,i)=>$('pick'+i).value=t))
+ on('generate',()=>{
+  const entries=ts.map((_,i)=>[+$('pick'+i).value,+$('who'+i).value])
+  if(paperDraft)confirmAction('換一份新卷？','先前未交卷的題本及紙本批改草稿會被取代。','確定換卷',()=>generate(entries))
+  else generate(entries)
+ })
+}
+async function generate(entries){
+ modal('正在出題','<b id="progress">檢查唯一解與邏輯解法</b><div class="track"><div id="fill"></div></div>',true)
+ try{
+  const items=[]
+  for(let i=0;i<10;i++){
+   $('progress').textContent=`正在驗證第 ${i+1} 題，共 10 題`;$('fill').style.width=i*10+'%'
+   await new Promise(res=>setTimeout(res,18))
+   const [t,owner]=entries[i];let q=make(t,level(i))
+   items.push({...q,owner})
+  }
+  paperDraft={id:now().toString(36).toUpperCase().slice(-6),items}
+  save();draftMenu()
+ }catch(err){closeModal();toast(err.message)}
+}
+function draftMenu(){
+ const a=paperDraft
+ modal('模擬卷 '+a.id,`<div class="box"><h3>150 分鐘 · 共 10 題</h3><div class="roster">${a.items.map((q,i)=>`<span>${num(i)}　${short[q.r.t]}　${owners[q.owner]}</span>`).join('')}</div></div>
+ <button class="primary" id="startExam">開始整卷計時</button>
+ <h3>紙本實戰</h3><div class="row"><button class="plain" id="printQ">題本</button><button class="plain" id="printB">答案卷</button><button class="plain" id="printA">解答評分</button></div>
+ <button class="soft" id="printBoth">一次列印題本與答案卷</button>
+ <button class="plain" id="paperGrade">${a.resume?'繼續輸入紙本答案':'輸入紙本答案並批改'}</button>
+ <p class="sub">每題各一頁，卷號須相同。列印解答請與作答分開。整卷計時與紙本批改各自保留原本的單題練習。</p><button class="soft" id="backMenu">返回模擬選單</button>`)
+ on('startExam',()=>confirmAction('準備開賽','確認後立即倒數 150 分鐘。中途不能暫停，重新載入仍會計時。','開始倒數',()=>startExam(false)))
+ on('paperGrade',()=>startExam(true));on('backMenu',examMenu)
+ on('printQ',()=>printPack(a,['q']));on('printB',()=>printPack(a,['b']));on('printA',()=>printPack(a,['a']));on('printBoth',()=>printPack(a,['q','b']))
+}
+function startExam(paper){
+ closeModal();freeze();practiceGame=G
+ E=paper&&paperDraft.resume?paperDraft.resume:{paper,id:paperDraft.id,items:paperDraft.items.map(q=>({...initial(q,duration),spent:0,stamp:null,flag:false})),at:0}
+ if(paper)delete paperDraft.resume
+ E.start=now();E.since=E.start;G=E.items[E.at];setup();save()
+}
+function setupExam(){
+ document.body.classList.toggle('team',!!E);$('examBar').hidden=!E
+ $('errLabel').innerHTML=E?icon('check')+'填滿':icon('error')+'錯誤'
+ $('check').innerHTML=E?.paper?icon('grid')+'貼上':icon('check')+'檢查'
+ $('note').hidden=!!E?.paper
+ if(!E)return
+ $('new').innerHTML=E.paper?'批改':'整卷交卷'
+ $('timeLabel').innerHTML=icon('clock')+(E.paper?'紙本輸入':'剩餘')
+ $('examBar').dataset.info=(E.paper?'紙本':'第 '+(E.at+1)+' 題')+' · '+point(E.at)+' 分 · '+owners[G.owner]
+ $('examBar').innerHTML=`<div class="switches">${E.items.map((q,i)=>`<button id="q${i}" aria-label="切換至第 ${i+1} 題">${num(i)}</button>`).join('')}</div><button id="markQ"></button><button class="soft" id="allQ">總覽</button>`
+ E.items.forEach((_,i)=>on('q'+i,()=>go(i)));on('allQ',overview)
+ on('markQ',()=>{G.flag=!G.flag;examProgress();save()})
+ examProgress()
+}
+function examTip(){
+ $('tipNext').hidden=true
+ $('tipTitle').textContent=`第 ${E.at+1} 題　${point(E.at)} 分　${owners[G.owner]}`
+ $('tip').innerHTML=E.paper?'逐格輸入會自動往後移。也可以按「貼上」一次輸入整題。':'填滿後可按上方題號換題。筆記不列入評分。'
+
+}
+function since(){return Math.max(0,Math.min(duration,now()-E.start))}
+function timeExam(){
+ const left=duration-since()
+ $('clock').textContent=E.paper?num(E.at)+' / 10':fullTime(Math.ceil(left/1000)*1000)
+ $('clock').classList.toggle('warning',!E.paper&&left<=900000)
+ if($('examTime'))$('examTime').textContent=$('clock').textContent
+}
+function examProgress(edit=false){
+ if(edit&&!E.paper)G.stamp=G.b.every(Boolean)?since():null
+ E.items.forEach((q,i)=>{
+  $('q'+i).className=[E.at===i?'here':'',q.b.every(Boolean)?'complete':'',q.flag?'flagged':''].join(' ')
+ })
+ $('markQ').textContent=G.flag?'★ 待查':'☆ 標記'
+}
+function moveClock(){
+ if(!E.paper)G.spent+=Math.max(0,Math.min(now(),E.start+duration)-E.since)
+ E.since=now()
+}
+function go(i){
+ if(!E||expired())return
+ closeModal();moveClock();E.at=i;G=E.items[i];setup();save()
+}
+function pasteAnswer(){
+ modal('輸入第 '+(E.at+1)+' 題',`<p>依橫列順序輸入完整 81 格，或只輸入 ${G.g.filter(d=>!d).length} 個空格。空白或字跡無法辨識用 0，允許換行及空格。</p><textarea id="raw" inputmode="numeric" rows="6" placeholder="每列可分行輸入"></textarea><p id="rawMsg" class="warning"></p><button class="primary" id="apply">套用答案</button>`)
+ on('apply',()=>{
+  let v=$('raw').value.replace(/\s/g,''),n=G.g.filter(v=>!v).length
+  if(!/^[0-9]+$/.test(v)||![81,n].includes(v.length))return $('rawMsg').textContent='請核對輸入格式與格數，目前有 '+v.length+' 個字元。'
+  if(v.length===81&&G.g.some((d,i)=>d&&+v[i]!==d))return $('rawMsg').textContent='題目已知數字不符，請確認卷號、題號或輸入順序。'
+  let j=0;G.b=G.g.map((d,i)=>d||+v[v.length===81?i:j++]);G.stack=[];G.notes.fill(0)
+  closeModal();examProgress();render();save()
+ })
+}
+function overview(){
+ if(!E||expired())return
+ modal(E.paper?'紙本批改 · '+E.id:'全卷進度 · '+E.id,`<div class="split"><strong id="examTime">${$('clock').textContent}</strong><span>已填滿 ${E.items.filter(q=>q.b.every(Boolean)).length} / 10 題</span></div><div class="assign overview"><b>題號</b><b>題型</b><b>作答</b><b>負責</b>
+ ${E.items.map((q,i)=>`<button class="${i===E.at?'active':'soft'}" data-goto="${i}">${num(i)}${q.flag?'★':''}</button><button data-goto="${i}">${short[q.r.t]}</button><span>${q.b.every(Boolean)?'已填滿':'空 '+q.b.filter(d=>!d).length+' 格'}</span>${teamSelect(q.owner,'as'+i)}`).join('')}</div>
+ <p class="sub">點題號換題。填滿僅代表沒有空白，整題正確才得分。${E.paper?'':'交卷前不顯示對錯，倒數仍在進行。'}</p>
+ <div class="row">${E.paper?'<button class="plain" id="suspend">儲存後離開</button>':'<button class="plain" id="ret">回到本題</button>'}<button class="primary" id="sendAll">${E.paper?'批改全卷':'整卷交卷'}</button></div>`,false,true)
+ bind('goto',go);on('sendAll',submitExam);on('ret',closeModal)
+ E.items.forEach((q,i)=>$('as'+i).onchange=e=>{q.owner=+e.target.value;examTip();setupExam();save()})
+ on('suspend',()=>{paperDraft.resume=E;leaveExam()})
+}
+function leaveExam(){
+ closeModal();E=null;G=practiceGame;practiceGame=null;setup();unfreeze();save()
+}
+function submitExam(){
+ if(!E||expired())return
+ let blank=E.items.filter(q=>q.b.includes(0)).length,marked=E.items.filter(q=>q.flag).length
+ const msg=`還有 ${blank} 題未填完、${marked} 題標記待查。未完成或錯一格即整題零分。`
+ if(!E.paper)return confirmAction('確定交出十題？',msg+' 確認後停止計時並鎖定整卷。','整卷交卷',()=>{if(!expired())endExam(false)})
+ modal('批改紙本答案',`<p>${msg}</p><label>實際作答分鐘數（可留白）<input id="actual" type="number" min="0" max="150" step="any"></label><button class="primary" id="grade">確認批改</button>`)
+ on('grade',()=>{if(!$('actual').reportValidity())return;E.paperMs=$('actual').value===''?null:Math.round(60000*Number($('actual').value));endExam(false)})
+}
+function endExam(timeout){
+ moveClock()
+ let lines=E.items.map((q,i)=>{
+  let wrong=cells.filter(k=>q.b[k]&&q.b[k]!==q.s[k]),blank=q.b.filter(v=>!v).length
+  return {t:q.r.t,owner:q.owner,wrong,blank,points:wrong.length||blank?0:point(i),used:E.paper?null:q.spent,stamp:q.stamp}
+ })
+ let summary={id:E.id,paper:E.paper,timeout,when:now(),lines,ms:E.paper?E.paperMs:timeout?duration:since(),score:lines.reduce((n,v)=>n+v.points,0)}
+ archive={...summary,items:E.items.map(({g,s,b,r,l,owner})=>({g,s,b,r,l,owner}))}
+ records.unshift(summary);records=records.slice(0,60)
+ leaveExam();tone(summary.score===200?790:470,.35);report()
+}
+function report(){
+ const a=archive
+ modal((a.timeout?'時間到':a.paper?'紙本批改':'交卷成績')+' · '+a.id,metrics([[a.score+' / 200','團體得分'],[a.lines.filter(z=>z.points).length+' / 10','全對題數'],[fullTime(a.ms),'交卷用時']])+
+ `<div class="box"><b>${weakness([a])}</b><p>點題號查看作答、正解與錯格。${a.paper?'紙本只記錄全卷時間。':'完成時間從開賽起算，用時是該題在畫面上的累計時間。'}</p></div>
+ <table class="grades"><thead><tr><th>題號</th><th>題型</th><th>得分</th><th>錯／空</th>${a.paper?'':'<th>用時</th><th>完成</th>'}</tr></thead><tbody>${a.lines.map((z,i)=>`<tr><td><button data-review="${i}" class="soft">${num(i)}</button></td><td>${short[z.t]} · ${owners[z.owner]}</td><td class="${z.points?'':'warning'}">${z.points}/${point(i)}</td><td>${z.wrong.length}／${z.blank}</td>${a.paper?'':`<td>${time(z.used)}</td><td>${z.stamp==null?'—':time(z.stamp)}</td>`}</tr>`).join('')}</tbody></table>
+ <div class="row"><button class="plain" id="printReport">列印解答評分</button><button class="primary" id="another">再組一卷</button></div>`,false,true)
+ bind('review',i=>reviewBoard(a.items[i],i));on('printReport',()=>printPack(a,['a']));on('another',plan)
+}
+function weakness(ar){
+ const sums=orderTypes.map(t=>{
+  let max=0,loss=0,ms=0,n=0
+  for(let a of ar)a.lines.forEach((z,i)=>{if(z.t===t){max+=point(i);loss+=point(i)-z.points;if(z.used!=null){ms+=z.used;n++}}})
+  return {t,max,loss,avg:n?ms/n:0}
+ }).filter(v=>v.max).sort((a,b)=>b.loss-a.loss||b.avg-a.avg)
+ const w=sums[0]
+ if(!w)return ''
+ return w.loss?`${short[w.t]}題損失 ${w.loss} 分（配分 ${w.max}）。建議先重練這類題目。`:w.avg?`全部答對！${short[w.t]}題平均用時最長，可優先練習提速。`:'全卷答對，下一次試著縮短作答時間。'
+}
+function historyHub(){
+ const best=records.filter(a=>a.ms!=null).sort((a,b)=>b.score-a.score||a.ms-b.ms)[0]
+ modal('訓練紀錄',`<div class="row"><button class="soft" id="singleHistory">單題與衝刺</button><button class="soft" id="drillHistory">專項成績</button></div>${records.length?`<div class="box"><h3>最近 ${records.length} 份模擬卷</h3><p>${weakness(records)}</p>${best?`<b>計時最佳 ${best.score} 分 · ${fullTime(best.ms)}</b>`:''}</div>
+ <table><tr><th>題型</th><th>失分／配分</th><th>平均用時</th></tr>${orderTypes.map(t=>{
+ let loss=0,max=0,n=0,ms=0
+ records.forEach(a=>a.lines.forEach((z,i)=>{if(z.t===t){loss+=point(i)-z.points;max+=point(i);if(z.used!=null){ms+=z.used;n++}}}))
+ return `<tr><td>${short[t]}</td><td>${loss} / ${max}</td><td>${n?time(ms/n):'—'}</td></tr>`}).join('')}</table>
+ <button id="recent" class="primary">回看最後交卷</button><h3>最近十次交卷</h3>`+records.slice(0,10).map(a=>`<div class="split"><span>${a.paper?'紙本':'模擬'} ${a.id}</span><b>${a.score} 分</b><span>${fullTime(a.ms)}</span></div>`).join(''):'<p>完成整卷後，會在這裡比較總分、交卷時間與各題型失分。</p>'}`)
+ on('singleHistory',()=>stats());on('drillHistory',drillHistory);on('recent',report)
+}
+
+
+// 列印與回看共用同一份盤面資料。答案卷不含筆記。
+function boardSvg(q,mode='q'){
+ const {g,r,s,b}=q,x=i=>col(i)*100+50,y=i=>row(i)*100+50,mini=r.t===3,answer=mode==='a',review=mode==='r'
+ let bg='',numbers='',draw='',borders=''
+ for(let i of cells){
+  let v=g[i]||(answer?s[i]:review?b[i]:0)
+  let color=review&&v!==s[i]?(v?'#ffdad9':'#ffedbd'):r.t===4&&dx[i].length?'#bce7ef':''
+  if(color)bg+=`<rect x="${x(i)-50}" y="${y(i)-50}" width="100" height="100" fill="${color}"/>`
+  if(v)numbers+=`<text x="${x(i)}" y="${y(i)+22}" fill="${g[i]?'#162039':review&&v!==s[i]?'#bd1729':'#105fc0'}" font-weight="${g[i]?700:500}">${v}</text>`
+ }
+ for(let {p,n} of r.lines){
+  let i=p[0],j=p[1],h=row(i)===row(j),f=i<j;
+  if(r.t===1)draw+=`<polyline points="${p.map(k=>[x(k),y(k)]).join(' ')}" stroke="#85d2a5" stroke-linejoin="round" stroke-linecap="round" stroke-width="30" fill="none"/><circle cx="${x(i)}" cy="${y(i)}" r="39" fill="#85d2a5"/>`
+  if(mini)draw+=`<text font-size="44" font-weight="bold" fill="#186344" x="${h?f?-36:936:x(i)}" y="${(h?y(i):f?-36:936)+15}">${n}</text>`
+  if(r.t===2)draw+=`<circle cx="${(x(i)+x(j))/2}" cy="${(y(i)+y(j))/2}" r="14" stroke="#146fa1" fill="white" stroke-width="6"/>`
+ }
+ for(let j=0;j<10;j++)borders+=`<path d="M0 ${100*j}h900M${j*100} 0v900" stroke="${j%3?'#647489':'#14243c'}" stroke-width="${j%3?1.6:5.6}"/>`
+ return `<svg xmlns="http://www.w3.org/2000/svg" class="preview" viewBox="${mini?'-70 -70 1040 1040':'-5 -5 910 910'}" text-anchor="middle" font-family="Arial" font-size="62" role="img" aria-label="${types[r.t]}${answer?'解答':review?'作答':'題目'}">${bg}${r.t===2?borders+draw:draw+borders}${numbers}</svg>`
+}
+function printPack(a,modes){
+ let html=''
+ for(let mode of modes){
+  if(mode==='a'&&a.items.length===10){
+   html+=`<article><h2>核二廠數獨爭霸邀請賽　模擬評分表</h2><p>卷號 ${a.id}　隊名 ______________　交卷用時 ${fullTime(a.ms)==='—'?'____________':fullTime(a.ms)}</p>
+   <table><tr><th>題號</th><th>題型</th><th>負責</th><th>配分</th><th>錯格</th><th>空格</th><th>得分</th></tr>
+   ${a.items.map((q,i)=>`<tr><td>${num(i)}</td><td>${types[q.r.t]}</td><td>${owners[q.owner]}</td><td>${point(i)}</td>${a.lines?`<td>${a.lines[i].wrong.length}</td><td>${a.lines[i].blank}</td><td>${a.lines[i].points}</td>`:'<td></td><td></td><td></td>'}</tr>`).join('')}</table>
+   <h2>總分　${a.score??'______'} / 200</h2><p>整題正確才給分。錯誤、空白及無法辨識的答案均不得分。同分時，以先交卷者為優。</p></article>`
+  }
+  a.items.forEach((q,i)=>{
+   const sample=q.sample,t=q.r.t
+   html+=`<article><div class="split"><b>核二廠數獨爭霸邀請賽特訓版</b><b>${sample?'R2 官方例題':'模擬卷 '+a.id}　${{q:'試題本',b:'答案卷',a:'標準解答'}[mode]}</b></div>
+   <h2>${num(i)}　${types[t]}${sample?'':`　${levels[q.l]}　${point(i)} 分`}</h2>
+   <p>隊名 __________________　負責人 __________　完成時間 __________</p>
+   <p>${rules[0]}${t?rules[t]:''}</p>${boardSvg(q,mode)}
+   <p>${mode==='q'?'本頁可做推理註記，請將正解謄寫到同卷號、同題號的答案卷。':mode==='b'?'只填清楚的正解，不留筆記。交卷前請核對題號及每一格數字。':'深色為題目數字，藍色為應填答案。'}</p></article>`
+  })
+ }
+ $('prints').innerHTML=html;document.body.classList.add('batch')
+ try{window.print()}finally{document.body.classList.remove('batch');$('prints').replaceChildren()}
+}
+function reviewBoard(q,i,solution=false){
+ const official=!!q.sample
+ modal((official?'R2 例題':'第 '+(i+1)+' 題')+' · '+types[q.r.t],`<div class="tabs"><button id="boardView" class="${solution?'':'on'}">${official?'原題':'交卷內容'}</button><button id="ansView" class="${solution?'on':''}">標準解答</button></div>
+ ${boardSvg(q,solution?'a':official?'q':'r')}<p class="sub">${solution?'深色是題目，藍色是應填數字。':official?rules[q.r.t]:'紅色是誤填，黃色是空白，藍字是答對的格子。'}</p>
+ <div class="row"><button id="return" class="plain">返回</button><button class="primary" id="train">練習本題</button></div>`)
+ on('boardView',()=>reviewBoard(q,i));on('ansView',()=>reviewBoard(q,i,true));on('return',official?samples:report)
+ on('train',()=>practiceQ(q))
+}
+function practiceQ(q){
+ closeModal();replace(()=>create(q.r.t,q.l,0,{g:q.g,s:q.s,r:q.r,l:q.l,sample:!!q.sample}))
+}
+function samples(){
+ modal('R2 官方例題',`<p>依比賽辦法附圖重建，保留原始數字、線索與解答。可直接練習，或先看題型解說。</p>
+ <div class="bank">${orderTypes.map(t=>`<section><button data-sample="${t}">${boardSvg(sampleSet[t])}<b>${types[t]}</b></button>
+ <div class="row"><button class="soft" data-sample="${t}">開練</button><button class="plain" data-solution="${t}">對照</button></div></section>`).join('')}</div>
+ <div class="row"><button class="soft" id="samplePrint">列印四題</button><button class="soft" id="sampleKeys">列印解答</button></div>`,false,true)
+ bind('sample',t=>practiceQ(sampleSet[t]));bind('solution',t=>reviewBoard(sampleSet[t],t))
+ const pack={items:orderTypes.map(t=>sampleSet[t])}
+ on('samplePrint',()=>printPack(pack,['q']));on('sampleKeys',()=>printPack(pack,['a']))
+}
+$('samples').onclick=()=>{if(available())samples()}
+
+
+lessons.push([
+ ['中央格同時受到幾個不能重複的區域限制？',['3','4','5'],2,'它同時屬於一列、一欄、一宮與兩條長對角線。'],
+ ['沿著左上到右下這條線，還缺哪一對數字？',['1、7','2、7','1、4'],0,'從 1 到 9 劃掉 8、6、5、2、4、9、3。'],
+ ['另一條線缺 1、4。兩條線的中心能填什麼？',['4','1','7'],1,'中心同時在兩條線上，取兩組缺數的交集。']
+])
+function diagLesson(k){
+ let q=sampleSet[4],g=q.s.map((v,i)=>dx[i].length&&i!==10&&i!==32&&(i!==40||k===3)?v:0)
+ return boardSvg({g,r:q.r}).replace('class="preview"','class="preview teaching"')
+}
+const sop=[
+ ['先找剩 1～3 格的宮、列、欄。只缺一格時可用 45 減去已填總和。','優先掃描已出現 7～8 次的數字。用已知數交叉排除，尋找唯一位置。','找只剩一個候選數的格子。兩格都只剩同一對候選數時，從同區其餘格刪除這一對。','區塊排除：若某數在一宮中只剩同一橫列可放，便能從這一列的其他宮刪掉它。直欄同理。'],
+ ['從圓球端開始逐格增大，斜向與轉彎都算一步，可以跳號。先找最長的線。','長度 L，從球端數第 k 格的範圍是 k 到 9−L＋k。長 7 格時，第一格只能放 1～3。','兩端差值等於路徑步數時，中間每步剛好加 1。若第 2 格是 3，第 5 格是 6，則中間是 4、5。','用列、欄、宮剔除不能填的數，再沿線雙向更新界線。若同宮兩支球端都只剩 1、2，就形成數對。'],
+ ['先找連到 1 或 9 的水滴，相鄰數分別是 2、8。','兩端相差 2，中間一定取平均。','每過一個水滴就切換奇偶。無水滴的位置也可以連號。'],
+ ['先標出提示 1 對面的首格為 9，提示 9 則由近至遠依序填 1～9。提示 2 且首格是 1，下一格必為 9。','提示 C 的第 k 格至多是 min(9, 9−C＋k)。例如提示 6 時，前五格的上限是 4、5、6、7、8。','左右提示為 L、R，9 從左數在第 L 到第 10−R 格間。兩側合計 10，位置唯一。上下同理。','找到 9 就把視線分開。從任一側數到 9 即止，只有比先前最高樓更高才多算一棟。兩側提示和為 10 時，兩邊都逐格升高至 9。'],
+ ['先查中心格。它同時受一列、一欄、一宮及兩條對角線共 5 個區域限制。','列出兩條對角線各缺哪些數，取交集，再刪去中央宮及同列、同欄已有的數。','分別掃描兩條線的唯一位置。每條線總和都是 45，兩條線可各有一個相同的數。','若某數在一條對角線只剩某一宮內可放，就從這一宮其他位置排除它。填好後回到橫列和直欄繼續檢查。']
+]
+function lookup(t){
+ const rows=t===1?seq(7).map(i=>[9-i,1+i,9-i,1+i]):t===3?digits.map(c=>[c,c===1?'9':c===9?'1':'1～'+(10-c),c,c===1?1:9]):null
+ if(rows)return `<table><tr>${(t===1?['長度','球端最大','末端最小','每格最多候選數']:['提示','首格','9 最早位置','9 最晚位置']).map(n=>`<th>${n}</th>`).join('')}</tr>${rows.map(r=>'<tr>'+r.map(v=>`<td>${v}</td>`).join('')+'</tr>').join('')}</table>`
+ return `<p>${['掃描建議：1 個候選數直接填，2 個先記，3 個視需要標記，超過 3 個先換區域。','','水滴兩端差 1。看到 1、9 優先處理。','','一般格看 3 區，對角線格看 4 區，中心格看 5 區。'][t]}</p>`
+}
+function academy(t){
+ modal('解題特訓',`<div class="tabs">${allTypes.map(j=>`<button class="${t===j?'on':''}" data-topic="${j}">${short[j]}</button>`).join('')}</div>
+ <div class="box"><h3>${types[t]}${t===2?' · 額外練習':''}</h3><p>${t?rules[0]:''}${rules[t]}</p><div class="row"><button class="plain" id="lesson">分步圖解</button><button class="primary" id="drill">5 題快練</button></div></div>
+ <h3>解題順序</h3><ol>${sop[t].map(v=>`<li>${v}</li>`).join('')}</ol>
+ <details open><summary>數值速查</summary>${lookup(t)}</details>
+ <details><summary>卡關與單題配速</summary><p>停滯 10 秒先換數字，20 秒換區，30 秒重新找特殊線索。建議以簡單 10 分鐘、中等 25 分鐘、困難 45 分鐘為訓練目標。每題交卷前檢查所有空格及謄寫數字。</p></details>
+ <div class="row"><button class="soft" id="drillHistory">專項成績</button><button class="plain" id="solo">60 秒衝刺</button></div>`,false,true)
+ bind('topic',academy);on('lesson',()=>learn(t));on('drill',()=>startDrill(t));on('drillHistory',drillHistory);on('solo',()=>{sprintMenu();$('rt').value=t;$('sprint').click()})
+}
+function exercise(t,k){
+ const a=shuffle(digits),strip=(v)=>`<div class="sequence">${v.map(x=>`<b>${x}</b>`).join('')}</div>`,
+ q=(prompt,art,ans,reason)=>({prompt,art,ans,reason})
+ if(t===3){
+  if(k===0||k===4){
+   let n=visible(a)
+   return q('由左向右可見幾棟樓？',`<div class="towers">${a.map(d=>`<span style="height:${11*d}px">${d}</span>`).join('')}</div>`,n,'依序能看到 '+join(a.filter((v,i)=>v>Math.max(0,...a.slice(0,i))))+'。看到 9 之後便停止。')
+  }
+  let x=2+rand(7)
+  if(k===1)return q('從左看，首格最大能放幾？',`<strong>${x} → ${' □'.repeat(9)}</strong>`,10-x,`要留下 ${x-1} 棟比它更高的樓，最大為 10−${x}。`)
+  if(k===2)return q('最高樓 9 從左數在第幾格？',`<strong>${x} → □ □ □ □ □ □ □ □ □ ← ${10-x}</strong>`,x,'兩邊合計 10，最高樓須同時滿足從左與從右的位置下限。')
+  let z=rand(3)+2
+  return q('右側至少要看到這麼多棟。9 從左數最晚在第幾格？',`<strong>□ □ □ □ □ □ □ □ □ ← ${z}</strong>`,10-z,`從右數最早在第 ${z} 格，換算為左起第 10−${z} 格。`)
+ }
+ if(t===1){
+  const L=4+rand(5),j=1+rand(L-2),r=1+rand(10-L)
+  let p=seq(L).map(n=>n*9+Math.min(n,2)+1)
+  let values=seq(L).map(n=>k===3&&(n===j-1||n===j+1)?n+r:n===j&&k>=2?'?':'')
+  const art=`<svg class="diagram" viewBox="0 0 ${80*L} 120"><polyline fill="none" stroke="#78d29b" stroke-width="22" stroke-linecap="round" points="${p.map((_,n)=>[40+n*80,n<2?36:82]).join(' ')}"/><circle cx="40" cy="36" r="30" fill="#78d29b"/>${values.map((d,n)=>`<rect x="${n*80+6}" y="${n<2?2:48}" width="68" height="68" stroke="#7892aa" fill="none"/><text x="${40+n*80}" y="${n<2?46:92}" text-anchor="middle" font-size="30" font-weight="bold">${d}</text>`).join('')}</svg>`
+  return q([`長 ${L} 格，球端最大是多少？`,`長 ${L} 格，末端最小是多少？`,`從球端數第 ${j+1} 格最大是多少？`,'問號夾在兩個數字間，應填多少？',`第 ${j+1} 格最小是多少？`][k],art,[10-L,L,10-L+j,j+r,j+1][k],k===3?'兩端差 2，夾在中間只能取平均。':`長度 ${L}，球端最小為 1、最大為 ${10-L}。每前進一格，上下界都加 1。`)
+ }
+ if(t===4){
+  const [x,y,z]=a
+  function makeLine(v){let arr=shuffle(a.filter(d=>d!==x&&d!==v).concat('□'));arr.splice(4,0,'□');return arr}
+  let base=makeLine(y),other=makeLine(z)
+  if(k%2)return q('中央格的橫列已有 '+y+'，下列對角線還缺兩數。中央格填幾？',strip(base),x,`對角線缺 ${x}、${y}，排除同列的 ${y}。`)
+  return q('兩條對角線各缺兩數，共用的第 5 格要填幾？',`↘ ${strip(base)}↙ ${strip(other)}`,x,`兩線缺數分別為 ${x}、${y} 和 ${x}、${z}，共同的數只有一個。`)
+ }
+ if(t===2){
+  let d=2+rand(7);return q('兩顆水滴之間應填幾？',`<h2>${d-1} ♧　？　♧ ${d+1}</h2>`.replaceAll('♧',icon('drop')),d,'兩端相差 2，取平均數。')
+ }
+
+ if(k===0){
+  let s=fullGrid(0),i=rand(81),d=s[i]
+  let g=s.map((v,j)=>j!==i&&(v===d||rand(4)===0)?v:0)
+  return q(`數字 ${d} 已出現八次，最後一次應該在第幾欄？由左到右數 1～9。`,`<div class="drillGrid">${boardSvg({g,r:{t:0,lines:[]}})}</div>`,col(i)+1,`逐欄掃描，只有第 ${col(i)+1} 欄缺 ${d}，再與缺數的第 ${row(i)+1} 列交叉定位。`)
+ }
+ if(k===1||k===4)return q('同一宮前兩格都只有這兩個候選數。第三格填幾？',strip([join(a.slice(0,2)),join(a.slice(0,2)),join(shuffle(a.slice(0,3)))]),a[2],'數對會占用前兩格，從第三格刪掉這一對。')
+ if(k===2)return q('宮內的數字 '+a[0]+' 只可能在這一橫列。這一列右側另一宮的候選數為 '+join(a.slice(0,2))+'，應保留幾？',strip(['×','×','×'])+strip(['?','?','?'])+strip(['×','×','×']),a[1],'同列的其他宮不可能再出現 '+a[0]+'。')
+ return q('這一橫列的問號格，直欄已出現 '+a[1]+'。問號格要填幾？',strip(shuffle(['?','□',...a.slice(2)])),a[0],`橫列缺 ${a[0]}、${a[1]}，再用直欄排除。`)
+}
+function startDrill(t){
+ let j=0,correct=0,start=now()
+ function next(){
+  let a=exercise(t,j)
+  modal(short[t]+'快練',`<div class="split"><b>第 ${j+1} / 5 題</b><span>答對 ${correct} 題</span></div><div class="box"><p>${a.prompt}</p><div class="challenge">${a.art}</div></div>
+   <div class="quiz choices">${digits.map(d=>`<button data-pick="${d}">${d}</button>`).join('')}</div><p id="why">每題只計第一次選擇。</p><button class="primary" id="continue" disabled>${j===4?'查看成績':'下一題'}</button>`)
+  bind('pick',d=>{
+   if(!$('continue').disabled)return
+   let hit=d===a.ans;correct+=Number(hit);tone(hit?710:185)
+   document.querySelector('[data-pick="'+d+'"]').className=hit?'good':'bad'
+   document.querySelector('[data-pick="'+a.ans+'"]').className='good'
+   $('why').textContent=(hit?'正確！':'正確答案是 '+a.ans+'。')+a.reason;$('continue').disabled=false
+   if(j===4){
+    let r=training[t]??={sets:0,hit:0,ms:0,best:null}
+    r.sets++;r.hit+=correct;r.last=now()-start;r.ms+=r.last;if(correct===5)r.best=Math.min(r.best??Infinity,r.last);save()
+   }
+  })
+  on('continue',()=>{
+   if(++j<5)return next()
+   modal('專項完成',metrics([[correct+' / 5','答對'],[time(training[t].last),'總用時'],[percent(correct,5),'正確率']])+`<div class="row"><button class="soft" id="sop">回顧步驟</button><button class="primary" id="moreDrill">再練五題</button></div>`)
+   on('sop',()=>academy(t));on('moreDrill',()=>startDrill(t))
+  })
+ }
+ next()
+}
+function drillHistory(){
+ modal('專項成績',`<table><tr><th>題型</th><th>組數</th><th>正確率</th><th>全對最快</th></tr>${allTypes.map(t=>{let r=training[t];return `<tr><td>${short[t]}</td><td>${r?.sets||0}</td><td>${r?percent(r.hit,r.sets*5):'—'}</td><td>${r?.best!=null?time(r.best):'—'}</td></tr>`}).join('')}</table><p class="sub">每組 5 題，計時包含閱讀解說。全對最快只採計五題都答對的組別。</p><button id="backStudy" class="primary">開始特訓</button>`)
+ on('backStudy',()=>academy(G.r.t))
+}
+
 document.addEventListener('keydown',e=>{
  if($('modal').open||e.target.tagName==='SELECT'||e.altKey)return
  const k=e.key.toLowerCase();
@@ -939,15 +1442,18 @@ window.addEventListener('pageshow',()=>{unfreeze();tick()})
 try{
  const data=JSON.parse(localStorage.getItem(storage))
  if(data){
-  pref={...pref,...data.pref};historyList=data.historyList;
+  pref={...pref,...data.pref};historyList=data.historyList||[];archive=data.archive;training=data.training||{};records=data.records||[];paperDraft=data.paperDraft||null;
   let a=data.game
   if(valid(a.s,a.r)&&a.g.every((d,i)=>!d||d===a.s[i])&&countSolutions(a.g,a.r)===1)G=a
+  if(G&&data.E){E=data.E;practiceGame=G;G=E.items[E.at]}
  }
 }catch{}
-if(!G)create(0,1);else{G.seen??=G.b.map(Boolean);G.lastRight??=0;setup();unfreeze()}
+if(!G)create(4,1,0,sampleSet[4]);else{G.seen??=G.b.map(Boolean);G.lastRight??=0;setup();unfreeze()}
 setInterval(tick,250);setInterval(()=>{if(G.start)save()},5000)
 
 </script></body></html>
+
+
 
 
 
